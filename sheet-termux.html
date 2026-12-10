@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أوامر تيرمكس الأساسية | مختبر كوبرا</title>
+<meta name="description" content="شيت مرجعي سريع: التجهيز، الملفات، الشبكة، والعمليات. اقراه هنا أو احفظه PDF واطبعه.">
+<link rel="canonical" href="https://cobracode.dev/sheet-termux.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مختبر كوبرا">
+<meta property="og:title" content="أوامر تيرمكس الأساسية | مختبر كوبرا">
+<meta property="og:description" content="شيت مرجعي سريع: التجهيز، الملفات، الشبكة، والعمليات. اقراه هنا أو احفظه PDF واطبعه.">
+<meta property="og:url" content="https://cobracode.dev/sheet-termux.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("cobra-theme")==="light"){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.sheet h2{font-size:1.15rem;margin-top:26px}
+.sheet table{width:100%;border-collapse:collapse;margin:0 0 14px}
+.sheet th,.sheet td{text-align:right;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.92rem}
+.sheet th{background:rgba(0,255,156,.07);color:var(--green);font-size:.84rem}
+.sheet code{font-family:var(--mono);direction:ltr;display:inline-block;background:rgba(0,255,156,.08);
+  border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.86em;color:var(--green-2)}
+.sheet pre{direction:ltr;text-align:left;background:#060a0e;border:1px solid var(--line);border-radius:10px;
+  padding:12px;font-family:var(--mono);font-size:.8rem;color:#c8dbd2;overflow-x:auto}
+.sheet ul{padding-inline-start:22px}
+@media print{
+  .site-header,.site-footer,.no-print,.sheet-actions{display:none!important}
+  body{background:#fff!important;color:#111!important;font-size:10.5pt}
+  h1,h2,h3{color:#0a1a13!important}
+  .sheet th{background:#f2f8f5!important;color:#006c43!important}
+  .sheet td,.sheet th{border-bottom:1px solid #d7e2dc!important;color:#16221c!important}
+  .sheet code{background:#f4f8f6!important;color:#00563a!important;border-color:#d7e2dc!important}
+  .sheet pre{background:#fff!important;color:#111!important;border:1px solid #ccc!important}
+  .note,.warn{border:1px solid #ccc!important;background:#fff!important;color:#111!important}
+  .article-head{padding-top:0}
+  a{color:#111!important;text-decoration:none}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>مختبر كوبرا<small>COBRA LAB</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="articles.html">المقالات</a></li><li><a href="free.html">موارد مجانية</a></li><li><a href="lab.html">المختبر</a></li><li><a href="about.html">عن المختبر</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="الوضع الليلي / النهاري">
+        <span class="ic-sun" aria-hidden="true">☀</span><span class="ic-moon" aria-hidden="true">☾</span>
+      </button>
+      <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <div class="article-head">
+    <span class="kicker">// المرجع السريع لأوامر تيرمكس</span>
+    <h1>أوامر تيرمكس الأساسية</h1>
+    <p style="color:var(--muted)">شيت مرجعي سريع: التجهيز، الملفات، الشبكة، والعمليات. اقراه هنا أو احفظه PDF واطبعه.</p>
+  </div>
+  <div class="sheet-actions no-print" style="margin:18px 0 8px">
+  <button class="btn" type="button" onclick="window.print()">احفظها PDF 🖨</button>
+</div>
+
+  <article class="article sheet" style="max-width:900px">
+
+<div class="warn"><b>قبل أي أمر:</b> الأوامر دي على جهازك انت أو على بيئة تدريب. أي استخدام على جهاز أو شبكة مش بتاعتك من غير إذن مكتوب مخالف للقانون.</div>
+
+<h2>١. تجهيز تيرمكس</h2>
+<table>
+<tr><th>الأمر</th><th>بيعمل إيه</th></tr>
+<tr><td><code>pkg update && pkg upgrade -y</code></td><td>تحديث قوائم الحزم وترقية المثبت</td></tr>
+<tr><td><code>pkg install &lt;اسم الحزمة&gt;</code></td><td>تثبيت أداة، مثال: <code>pkg install python nmap git</code></td></tr>
+<tr><td><code>pkg search &lt;كلمة&gt;</code></td><td>البحث عن حزمة بالاسم</td></tr>
+<tr><td><code>pkg list-installed</code></td><td>عرض الحزم المثبتة</td></tr>
+<tr><td><code>termux-setup-storage</code></td><td>السماح لتيرمكس بالوصول لملفات الموبايل (مجلد <code>~/storage</code>)</td></tr>
+<tr><td><code>termux-info</code></td><td>معلومات النظام والإصدارات</td></tr>
+<tr><td><code>termux-reload-settings</code></td><td>إعادة تحميل إعدادات تيرمكس بعد تعديلها</td></tr>
+</table>
+
+<h2>٢. التنقل والملفات</h2>
+<table>
+<tr><th>الأمر</th><th>بيعمل إيه</th></tr>
+<tr><td><code>pwd</code></td><td>يعرض المسار الحالي</td></tr>
+<tr><td><code>ls -la</code></td><td>كل الملفات بالتفاصيل (بما فيها المخفية والصلاحيات)</td></tr>
+<tr><td><code>cd /sdcard</code></td><td>الدخول لمجلد (بعد termux-setup-storage)</td></tr>
+<tr><td><code>mkdir -p lab/notes</code></td><td>إنشاء مجلد (و<i>-p</i> تنشئ الآباء لو مش موجودين)</td></tr>
+<tr><td><code>cp a.txt b.txt</code></td><td>نسخ ملف</td></tr>
+<tr><td><code>mv a.txt lab/</code></td><td>نقل أو إعادة تسمية</td></tr>
+<tr><td><code>rm -i file</code></td><td>حذف مع تأكيد قبل التنفيذ</td></tr>
+<tr><td><code>cat file.txt</code></td><td>طباعة محتوى ملف</td></tr>
+<tr><td><code>nano file.txt</code></td><td>محرر نصوص بسيط (حفظ: Ctrl+O ثم Enter، خروج: Ctrl+X)</td></tr>
+<tr><td><code>chmod 600 key.txt</code></td><td>تعديل الصلاحيات: قراءة وكتابة للمالك بس</td></tr>
+<tr><td><code>tar -xzf file.tar.gz</code></td><td>فك ضغط أرشيف</td></tr>
+<tr><td><code>df -h</code> / <code>du -sh *</code></td><td>مساحة التخزين المتاحة / حجم المجلدات</td></tr>
+</table>
+
+<h2>٣. الشبكة</h2>
+<table>
+<tr><th>الأمر</th><th>بيعمل إيه</th></tr>
+<tr><td><code>ip a</code> أو <code>ifconfig</code></td><td>عرض عنوان IP وواجهات الشبكة</td></tr>
+<tr><td><code>ping -c 4 1.1.1.1</code></td><td>اختبار الوصول لجهاز (٤ محاولات بس)</td></tr>
+<tr><td><code>termux-wifi-scaninfo</code></td><td>عرض الشبكات المحيطة (بدون صلاحية روت)</td></tr>
+<tr><td><code>nslookup example.com</code></td><td>معرفة عنوان IP للدومين</td></tr>
+<tr><td><code>curl -I https://example.com</code></td><td>عرض هيدرز الرد فقط</td></tr>
+<tr><td><code>wget &lt;رابط&gt;</code></td><td>تنزيل ملف</td></tr>
+<tr><td><code>ss -tulpn</code></td><td>الاتصالات والبورتات المفتوحة على الجهاز</td></tr>
+</table>
+
+<h2>٤. عمليات ومسارات سريعة</h2>
+<table>
+<tr><th>الأمر</th><th>بيعمل إيه</th></tr>
+<tr><td><code>ps aux</code> / <code>top</code></td><td>العمليات الشغالة وترتيبها بالمعالج</td></tr>
+<tr><td><code>kill &lt;PID&gt;</code></td><td>إنهاء عملية برقمها</td></tr>
+<tr><td><code>grep -rin "error" .</code></td><td>بحث نصي داخل كل الملفات (متجاهل حالة الأحرف)</td></tr>
+<tr><td><code>find . -name "*.log"</code></td><td>البحث عن ملفات بالاسم</td></tr>
+<tr><td><code>history</code></td><td>آخر الأوامر المستخدمة</td></tr>
+<tr><td><code>ssh-keygen -t ed25519</code></td><td>توليد مفتاح SSH</td></tr>
+<tr><td><code>git clone &lt;رابط&gt;</code></td><td>تنزيل مستودع</td></tr>
+<tr><td><code>python -V</code> / <code>pip install requests</code></td><td>إصدار بايثون / تثبيت مكتبة</td></tr>
+</table>
+
+<div class="note"><b>نصيحة:</b> أي أمر مش فاهمه، اكتب <code>man &lt;الأمر&gt;</code> أو <code>&lt;الأمر&gt; --help</code> الأول قبل ما تشغله. وأي أمر بيحذف أو بيعدّل، جرّبه على ملف تجريبي قبل ملفاتك.</div>
+
+  </article>
+  <div class="note no-print" style="max-width:820px;margin-bottom:40px">
+    <b>عايز تكمّل؟</b> المختبر فيه كورس بايثون لأمن المعلومات والاختبار المصرح بيه، بفيديوهات مسجلة وجروب تيليجرام خاص.
+    <a href="lab.html">شوف المختبر</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تنبيه:</b> كل المحتوى هنا للتعلم والدفاع فقط. أي استخدام للأدوات على أنظمة أو حسابات مش بتاعتك من غير إذن مكتوب مخالف للقانون.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>مختبر كوبرا<small>COBRA LAB</small></span></a>
+        <p>منصة عربية لتعلم الأمن السيبراني خطوة بخطوة: أساسيات، تطبيق عملي، ومحتوى بيتكتب من التجربة.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="articles.html">المقالات</a></li>
+          <li><a href="free.html">موارد مجانية</a></li>
+          <li><a href="lab.html">المختبر</a></li>
+          <li><a href="about.html">عن المختبر</a></li>
+          <li><a href="terms.html">الشروط</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تابعنا</h4>
+        <ul><li><a href="https://www.youtube.com/@Cobracod6" target="_blank" rel="noopener">يوتيوب — Cobra code</a></li><li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li><li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li><li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">قناة كوبرا اليوتيوبر</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> مختبر كوبرا — cobracode.dev</span>
+      <span>learn // practice // defend</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
