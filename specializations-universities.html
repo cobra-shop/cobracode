@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("cobra-theme")==="light"){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"التخصصات والجامعات: إزاي تختار طريقك في الأمن السيبراني","description":"الفرق بين المسار الأكاديمي والمسار المهني، الكليات اللي ليها علاقة، وإزاي تطلع من الجامعة بمهارة مش بشهادة بس.","inLanguage":"ar","author":{"@type":"Person","name":"Cobra Lab"},"mainEntityOfPage":"https://cobracode.dev/specializations-universities.html"}</script>
 </head>
@@ -28,7 +29,12 @@
       <span>مختبر كوبرا<small>COBRA LAB</small></span>
     </a>
     <nav aria-label="القائمة الرئيسية"><ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="articles.html">المقالات</a></li><li><a href="lab.html">المختبر</a></li><li><a href="about.html">عن المختبر</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
-    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="الوضع الليلي / النهاري">
+        <span class="ic-sun" aria-hidden="true">☀</span><span class="ic-moon" aria-hidden="true">☾</span>
+      </button>
+      <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
   </div>
 </header>
 <main>
@@ -88,12 +94,9 @@
 
 <div class="note">بعد ما تختار طريقك، اقرا <a href="best-certifications.html">أفضل الشهادات وإزاي تختار</a> و<a href="jobs-salaries.html">وظائف المجال ورواتبها</a>.</div>
 </article>
-  <div class="band" style="margin-bottom:50px">
-    <div>
-      <h2>عايز تكمّل عملي؟</h2>
-      <p>المختبر فيه تمارين وسيناريوهات بتتحل على أجهزتك.</p>
-    </div>
-    <a class="btn" href="lab.html">شوف المختبر</a>
+  <div class="note" style="max-width:820px;margin-bottom:50px">
+    <b>عايز تكمّل؟</b> المختبر فيه كورس بايثون لأمن المعلومات والاختبار المصرح بيه، بفيديوهات مسجلة وجروب تيليجرام خاص.
+    <a href="lab.html">شوف المختبر</a>
   </div>
 </div>
 </main>
