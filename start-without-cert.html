@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إزاي تبدأ في الأمن السيبراني من غير شهادة — مختبر كوبرا</title>
+<meta name="description" content="الطريق العملي من الصفر: الأساسيات الأربعة، خطة 90 يوم، مصادر مجانية، وإزاي تبني بورتفوليو يثبت إنك بتعرف.">
+<link rel="canonical" href="https://cobracode.dev/start-without-cert.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مختبر كوبرا">
+<meta property="og:title" content="إزاي تبدأ في الأمن السيبراني من غير شهادة — مختبر كوبرا">
+<meta property="og:description" content="الطريق العملي من الصفر: الأساسيات الأربعة، خطة 90 يوم، مصادر مجانية، وإزاي تبني بورتفوليو يثبت إنك بتعرف.">
+<meta property="og:url" content="https://cobracode.dev/start-without-cert.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"إزاي تبدأ في الأمن السيبراني من غير شهادة","description":"الطريق العملي من الصفر: الأساسيات الأربعة، خطة 90 يوم، مصادر مجانية، وإزاي تبني بورتفوليو يثبت إنك بتعرف.","inLanguage":"ar","author":{"@type":"Person","name":"Cobra Lab"},"mainEntityOfPage":"https://cobracode.dev/start-without-cert.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>مختبر كوبرا<small>COBRA LAB</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="articles.html">المقالات</a></li><li><a href="lab.html">المختبر</a></li><li><a href="about.html">عن المختبر</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <div class="article-head">
+    <span class="kicker">// بداية الطريق</span>
+    <h1>إزاي تبدأ في الأمن السيبراني من غير شهادة</h1>
+    <div class="meta"><span>9 دقايق قراءة</span><span>·</span><span>مختبر كوبرا</span></div>
+  </div>
+  <article class="article">
+<p>أكتر سؤال بيتكرر: «ينفع أبدأ من غير شهادة؟» الإجابة المختصرة: أيوه، والشهادة مش هي اللي بتخليك تفهم. الشهادة بتثبت إنك عدّيت امتحان، لكن اللي بيفرق فعلاً هو إنك تعرف تعمل حاجة بإيدك وتشرحها. الشركات الصغيرة والفرق اللي بتشتغل صح بتدور على حد يفهم، مش على حد معاه ورقة.</p>
+<p>اللي جاي خطة عملية تقدر تبدأ بيها النهاردة، من غير ما تدفع جنيه في كورس.</p>
+
+<h2>١. الشهادات مش البداية، هي نتيجة</h2>
+<p>الناس بتبدأ بالشهادة عشان تحس إنها ماشية في طريق واضح، وبعدين بتكتشف إنها حافظة إجابات مش فاهمة حاجة. الشهادة المفيدة بتيجي بعد ما تكون اشتغلت على أجهزة حقيقية (أو معمل افتراضي) وفهمت ليه كل خطوة بتتعمل.</p>
+<p>لو عندك فلوس تحطها في حاجة واحدة في البداية، حطها في اشتراك معمل تدريب (زي TryHackMe أو Hack The Box) مش في كتاب امتحان.</p>
+
+<h2>٢. الأساسيات الأربعة اللي كل حاجة مبنية عليها</h2>
+<h3>أ) الشبكات</h3>
+<p>لازم تفهم إيه اللي بيحصل لما جهازين بيتكلموا: عناوين IP، البورتات، TCP وUDP، الـDNS، والـHTTP. مش محتاج تحفظ، محتاج تجرب. افتح <code class="inline">ip a</code> على جهازك، شوف عنوانك، واعمل <code class="inline">ping</code> للراوتر، وبعدين افتح الموقع ده وانت شايف الـrequests في أدوات المتصفح (F12 ← Network).</p>
+<h3>ب) لينكس</h3>
+<p>معظم الأدوات بتشتغل على لينكس، وتيرمكس على الموبايل بيخليك تتعامل مع نفس البيئة. المطلوب منك: التنقل بين الملفات، الصلاحيات (chmod)، العمليات (ps, kill)، والحزم (pkg/apt). ده اللي بيخليك قادر تشتغل على أي سيرفر بعد كده.</p>
+<h3>ج) برمجة</h3>
+<p>بايثون كفاية في البداية. مش محتاج تبقى مبرمج محترف، محتاج تقرا كود وتكتب سكريبت صغير يجمّع معلومات أو يعالج ملف. ابدأ بالمتغيرات والشروط والحلقات والدوال، وبعدها اتعلم <code class="inline">requests</code> و<code class="inline">socket</code>.</p>
+<h3>د) الويب</h3>
+<p>أغلب الاختراق الأخلاقي في السوق حوالين تطبيقات الويب. افهم إزاي الطلب بيمشي من المتصفح للسيرفر وقاعدة البيانات، وإيه الفرق بين HTML وJavaScript والـAPI. لما تفهم ده، الثغرات بتبقى منطقية مش أسماء غريبة بتحفظها.</p>
+
+<h2>٣. خطة 90 يوم عملية</h2>
+<h3>الشهر الأول: الأساس</h3>
+<ul>
+  <li>ثبّت تيرمكس وجهزه (المقال التاني في الموقع ده بيشرح ده خطوة خطوة).</li>
+  <li>اتعلم أوامر لينكس الأساسية بالتطبيق، مش بالحفظ.</li>
+  <li>خلص مسار «Pre Security» أو ما يعادله على منصة تدريب مجانية.</li>
+  <li>اكتب أول ٣ مقالات قصيرة عن اللي فهمته — الكتابة بتكشف اللي مش فاهمه.</li>
+</ul>
+<h3>الشهر التاني: التطبيق</h3>
+<ul>
+  <li>ابدأ غرف المبتدئين على TryHackMe (المسار المجاني كفاية في الأول).</li>
+  <li>اتعلم أساسيات الويب: HTTP، الكوكيز، الجلسات، والمدخلات.</li>
+  <li>اعمل معمل صغير عندك: جهاز وهمي (VM) أو حتى تطبيق ويب تدريبي زي DVWA على جهازك.</li>
+  <li>كل غرفة تخلصها، اكتب writeup: إيه اللي شوفته، إيه اللي جربته، وإيه اللي فشل.</li>
+</ul>
+<h3>الشهر التالت: التخصص</h3>
+<ul>
+  <li>اختار اتجاه واحد: ويب، شبكات، أو تحليل أمني. متشتتش نفسك في الثلاثة.</li>
+  <li>ادخل CTF مبتدئين (picoCTF مناسب جدًا للبداية).</li>
+  <li>ظبط GitHub: مجلد فيه أدواتك الصغيرة والـwriteups.</li>
+  <li>ابعت أول طلب تدريب أو شغل junior — حتى لو اترفضت، الرفض بيديك أسئلة حقيقية.</li>
+</ul>
+
+<h2>٤. مصادر مجانية بتستاهل وقتك</h2>
+<ul>
+  <li><b>PortSwigger Web Security Academy</b> — أفضل مصدر مجاني لفهم ثغرات الويب، بشرح ومعامل جاهزة.</li>
+  <li><b>TryHackMe</b> — مسارات مرتبة للمبتدئين، وفيه جزء مجاني كبير.</li>
+  <li><b>OverTheWire (Bandit)</b> — تمارين لينكس بتحس فيها إنك بتفكر زي اللي على السيرفر.</li>
+  <li><b>picoCTF</b> — مسابقات للمبتدئين بأسئلة متدرجة.</li>
+  <li><b>MITRE ATT&amp;CK</b> — مرجع لما تكبر شوية، بيوريك إزاي المهاجمين بيشتغلوا فعليًا.</li>
+</ul>
+<p>قاعدة مهمة: مصدر واحد تخلصه أحسن من عشرة تبدأهم.</p>
+
+<h2>٥. البورتفوليو: إزاي تثبت إنك بتعرف</h2>
+<p>محدش بياخد حد بناءً على إنه قال «أنا بفهم». الناس بتاخد حد شافته بيعمل. البورتفوليو البسيط جدًا اللي بيشتغل:</p>
+<ul>
+  <li><b>Writeups:</b> ٥ إلى ١٠ غرف/تحديات مشروحة بأسلوبك، بالخطوات والأخطاء.</li>
+  <li><b>أدوات صغيرة:</b> سكريبت بايثون بيعمل حاجة واحدة كويسة (مثلًا يقرا لوج ويطلع الأخطاء).</li>
+  <li><b>حساب GitHub نشط:</b> الكوميتات نفسها بتوريهم إنك بتشتغل بانتظام.</li>
+  <li><b>سطرين عنك:</b> إيه اللي بتعرفه، وإيه اللي بتتعلمه دلوقتي، وإزاي يتواصلوا معاك.</li>
+</ul>
+
+<h2>٦. أخطاء بتضيع وقت المبتدئين</h2>
+<ul>
+  <li><b>تجميع الأدوات:</b> تحميل ٤٠ أداة ومش عارف تشغل ولا واحدة صح.</li>
+  <li><b>حفظ الأوامر بدون فهم:</b> الأمر بيشتغل مرة، وبعدين بتقف لما الدنيا تتغير.</li>
+  <li><b>القفز للمتقدم:</b> تبدأ بمواضيع محتاجة أساس، تتحبط، وتسيب.</li>
+  <li><b>مفيش تسجيل:</b> بتتعلم ومش بتكتب، وبعد شهر مش فاكر حاجة.</li>
+  <li><b>مقارنة نفسك بالناس:</b> اللي شوفته بيشتغل من ٥ سنين مش مقياس ليك.</li>
+</ul>
+
+<h2>٧. الأخلاقيات والقانون — قبل أي حاجة</h2>
+<p>كل اللي في الموقع ده للتعلم على أجهزة تملكها أو معمل مخصص للتدريب. أي دخول على نظام مش بتاعك بدون إذن مكتوب من صاحبه جريمة في القانون المصري وفي معظم دول العالم، وعواقبها مش بسيطة. مفيش «أنا كنت بجرب» كعذر.</p>
+<div class="note note-red"><b>قاعدة واحدة تكفي:</b> متلمسش أي جهاز أو حساب مش بتاعك. التدريب على أجهزتك، أو على منصات معملية مخصصة للتدريب.</div>
+
+<h2>٨. الخلاصة</h2>
+<p>ابدأ بالأساسيات الأربعة، طبق كل أسبوع حاجة صغيرة، سجّل اللي بتعمله، واختار اتجاه واحد بعد ٣ شهور. الشهادة لو جت، هتكون نتيجة طبيعية مش بداية. الأهم إنك بعد ٩٠ يوم تكون عندك حاجات حقيقية تقدر توريها.</p>
+</article>
+  <div class="band" style="margin-bottom:50px">
+    <div>
+      <h2>عايز تكمّل عملي؟</h2>
+      <p>المختبر فيه تمارين وسيناريوهات بتتحل على أجهزتك.</p>
+    </div>
+    <a class="btn" href="lab.html">شوف المختبر</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تنبيه:</b> كل المحتوى هنا للتعلم والدفاع فقط. أي استخدام للأدوات على أنظمة أو حسابات مش بتاعتك من غير إذن مكتوب مخالف للقانون.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>مختبر كوبرا<small>COBRA LAB</small></span></a>
+        <p>منصة عربية لتعلم الأمن السيبراني خطوة بخطوة: أساسيات، تطبيق عملي، ومحتوى بيتكتب من التجربة.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="articles.html">المقالات</a></li>
+          <li><a href="lab.html">المختبر</a></li>
+          <li><a href="about.html">عن المختبر</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تابعنا</h4>
+        <ul><li><a href="https://www.youtube.com/@Cobracod6" target="_blank" rel="noopener">يوتيوب — Cobra code</a></li><li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li><li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li><li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">قناة كوبرا اليوتيوبر</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> مختبر كوبرا — cobracode.dev</span>
+      <span>learn // practice // defend</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
