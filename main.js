@@ -11,6 +11,22 @@
     });
   }
 
+  // theme: dark (default) / light, remembered across pages
+  var tBtn = document.getElementById('themeToggle');
+  function applyTheme(mode) {
+    if (mode === 'light') { document.documentElement.setAttribute('data-theme', 'light'); }
+    else { document.documentElement.removeAttribute('data-theme'); }
+    if (tBtn) tBtn.setAttribute('aria-pressed', mode === 'light' ? 'true' : 'false');
+  }
+  if (tBtn) {
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+    tBtn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('cobra-theme', next); } catch (e) {}
+      applyTheme(next);
+    });
+  }
+
   // subscription buttons stay inert until a payment link is configured
   ['subscribeBtn', 'subscribeOnceBtn'].forEach(function (id) {
     var btn = document.getElementById(id);
