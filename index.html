@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("cobra-theme")==="light"){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,7 +28,12 @@
       <span>مختبر كوبرا<small>COBRA LAB</small></span>
     </a>
     <nav aria-label="القائمة الرئيسية"><ul class="nav-links" id="navLinks"><li><a href="index.html" class="active">الرئيسية</a></li><li><a href="articles.html">المقالات</a></li><li><a href="lab.html">المختبر</a></li><li><a href="about.html">عن المختبر</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
-    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="الوضع الليلي / النهاري">
+        <span class="ic-sun" aria-hidden="true">☀</span><span class="ic-moon" aria-hidden="true">☾</span>
+      </button>
+      <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
   </div>
 </header>
 <main>
