@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>٢٠ أمر في Termux لازم تعرفهم — مختبر كوبرا</title>
+<meta name="description" content="الأوامر اللي بتستخدمها كل يوم: الحزم، الملفات، الشبكة، العمليات، والتنزيل — كل أمر بمثال وشرح قصير.">
+<link rel="canonical" href="https://cobracode.dev/termux-20-commands.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مختبر كوبرا">
+<meta property="og:title" content="٢٠ أمر في Termux لازم تعرفهم — مختبر كوبرا">
+<meta property="og:description" content="الأوامر اللي بتستخدمها كل يوم: الحزم، الملفات، الشبكة، العمليات، والتنزيل — كل أمر بمثال وشرح قصير.">
+<meta property="og:url" content="https://cobracode.dev/termux-20-commands.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"٢٠ أمر في Termux لازم تعرفهم","description":"الأوامر اللي بتستخدمها كل يوم: الحزم، الملفات، الشبكة، العمليات، والتنزيل — كل أمر بمثال وشرح قصير.","inLanguage":"ar","author":{"@type":"Person","name":"Cobra Lab"},"mainEntityOfPage":"https://cobracode.dev/termux-20-commands.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>مختبر كوبرا<small>COBRA LAB</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="articles.html">المقالات</a></li><li><a href="lab.html">المختبر</a></li><li><a href="about.html">عن المختبر</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <div class="article-head">
+    <span class="kicker">// تيرمكس</span>
+    <h1>٢٠ أمر في Termux لازم تعرفهم</h1>
+    <div class="meta"><span>7 دقايق قراءة</span><span>·</span><span>مختبر كوبرا</span></div>
+  </div>
+  <article class="article">
+<p>مش محتاج تحفظ مية أمر. ٢٠ أمر دول بيغطوا ٩٠٪ من شغلك اليومي في تيرمكس. كل أمر مكتوب بمثال، وشرحه جنبه.</p>
+
+<h2>إدارة الحزم</h2>
+
+<h3>١. تحديث النظام والحزم</h3>
+<pre>pkg update &amp;&amp; pkg upgrade -y</pre>
+<p>الأول بيجيب قوائم الحزم الجديدة، والتاني بيثبت التحديثات. اعملهم كل فترة، وأول ما تبدأ شغل جديد.</p>
+
+<h3>٢. تثبيت حزمة</h3>
+<pre>pkg install nmap</pre>
+<p>بيثبت الحزمة وكل اللي بتعتمد عليه. لو الحزمة مش موجودة، جرب <code class="inline">pkg search</code> الأول.</p>
+
+<h3>٣. البحث عن حزمة</h3>
+<pre>pkg search python</pre>
+<p>بيدور في مستودع تيرمكس ويوريك الأسماء المتاحة. مفيد لما متبقاش متأكد من الاسم بالظبط.</p>
+
+<h3>٤. معرفة ملفات حزمة</h3>
+<pre>pkg files nmap</pre>
+<p>بيوريك الملفات اللي الحزمة بتحطها على الجهاز — يعني بتعرف الأمر فين مكانه والأدوات اللي جوه الحزمة.</p>
+
+<h2>الملفات والمجلدات</h2>
+
+<h3>٥. عرض محتويات المجلد</h3>
+<pre>ls -la</pre>
+<p>بيعرض الملفات المخفية كمان (<code class="inline">-a</code>) بتفاصيل الصلاحيات والحجم والتاريخ (<code class="inline">-l</code>).</p>
+
+<h3>٦. التنقل بين المجلدات</h3>
+<pre>cd ~/storage/downloads
+cd ..
+cd ~</pre>
+<p>الأول بيروح لمجلد التنزيلات، التاني بيرجع مجلد لأعلى، والتالت بيرجع للـhome.</p>
+
+<h3>٧. إنشاء مجلدات</h3>
+<pre>mkdir -p ~/lab/tools</pre>
+<p><code class="inline">-p</code> بتنشئ المجلدات الناقصة كلها مرة واحدة، ومش بتعمل خطأ لو موجودة.</p>
+
+<h3>٨. نسخ ونقل</h3>
+<pre>cp notes.txt notes-backup.txt
+mv old.txt new.txt</pre>
+<p>الأول بينسخ، والتاني بينقل أو بيعيد تسمية. الفرق إن النسخ بيسيب الأصل.</p>
+
+<h3>٩. حذف</h3>
+<pre>rm file.txt
+rm -r old-folder</pre>
+<p><code class="inline">-r</code> بتحذف مجلد بكل اللي جواه. متستخدموش غير وانت متأكد من المسار — مفيش سلة محذوفات في التيرمنال.</p>
+
+<h3>١٠. قراءة ملف</h3>
+<pre>cat notes.txt
+less bigfile.log</pre>
+<p><code class="inline">cat</code> بيطبع الملف كله، و<code class="inline">less</code> بيفتحه صفحة صفحة (اخرج بـ q) — استخدمه مع الملفات الكبيرة.</p>
+
+<h3>١١. البحث في محتوى الملفات</h3>
+<pre>grep -rn "error" ~/lab</pre>
+<p><code class="inline">-r</code> بيدور في كل الملفات جوه المجلد، و<code class="inline">-n</code> بيوريك رقم السطر. ده أسرع طريقة تلاقي حاجة في مشروع.</p>
+
+<h3>١٢. البحث عن ملف بالاسم</h3>
+<pre>find ~ -name "*.py"</pre>
+<p>بيدور في كل الشجرة تحت الـhome عن أي ملف بامتداد بايثون. تقدر تضيف <code class="inline">-type d</code> عشان تدور على مجلدات بس.</p>
+
+<h3>١٣. صلاحيات التنفيذ</h3>
+<pre>chmod +x script.sh</pre>
+<p>بيخلي الملف قابل للتنفيذ، وبعدها تشغله بـ<code class="inline">./script.sh</code>. من غير الخطوة دي هتلاقي «Permission denied».</p>
+
+<h2>الشبكة</h2>
+
+<h3>١٤. معرفة عنوانك</h3>
+<pre>ip a</pre>
+<p>بيعرض كل الشبكات على الجهاز وعناوينها. عنوان الواي فاي غالبًا بيبدأ بـ192.168 أو 10.</p>
+
+<h3>١٥. اختبار الوصول</h3>
+<pre>ping -c 4 1.1.1.1</pre>
+<p>بيبعت ٤ حزم ويقيس زمن الرد. لو في رد، الشبكة شغالة. متستخدمهوش على أجهزة مش بتاعتك بشكل متكرر — ده إزعاج مش اختبار.</p>
+
+<h3>١٦. البورتات المفتوحة على جهازك</h3>
+<pre>ss -tulpn</pre>
+<p>بيوريك الخدمات اللي بتسمع على جهازك والبورتات بتاعتها. مفيد تعرف إيه اللي شغال فعلًا بعد ما تشغل سيرفر محلي.</p>
+
+<h3>١٧. تنزيل ملف من الإنترنت</h3>
+<pre>curl -O https://example.com/file.zip
+wget https://example.com/file.zip</pre>
+<p>الاتنين بينزلوا، بس <code class="inline">curl -O</code> بيحفظ بنفس اسم الملف الأصلي، و<code class="inline">wget</code> بيكمل التنزيل لو اتقطع.</p>
+
+<h3>١٨. فك ضغط</h3>
+<pre>tar -xzf archive.tar.gz
+unzip file.zip</pre>
+<p>الأول للملفات المضغوطة tar، والتاني لملفات zip. لو عايز تشوف المحتوى قبل الفك: <code class="inline">tar -tzf archive.tar.gz</code>.</p>
+
+<h2>العمليات والنظام</h2>
+
+<h3>١٩. عرض العمليات الشغالة</h3>
+<pre>ps aux | grep python</pre>
+<p>بيوريك كل العمليات، وبعدين يفلتر اللي فيها كلمة python. بتحتاجه لما حاجة بتعلق ومش عارف مين شغال.</p>
+
+<h3>٢٠. إنهاء عملية</h3>
+<pre>pkill -f "python -m http.server"</pre>
+<p>بيقفل العملية بالاسم. الطريقة التانية إنك تجيب رقم العملية (PID) من <code class="inline">ps aux</code> وتكتب <code class="inline">kill 1234</code>.</p>
+
+<h2>أوامر بتحتاجها كل يوم كمان</h2>
+<pre>history
+!!
+clear
+exit</pre>
+<ul>
+  <li><code class="inline">history</code> — كل الأوامر اللي كتبتها.</li>
+  <li><code class="inline">!!</code> — إعادة تنفيذ آخر أمر (مفيد مع <code class="inline">sudo</code> مش موجود في تيرمكس، بس مع أي أمر تاني).</li>
+  <li><code class="inline">clear</code> — تنضيف الشاشة.</li>
+  <li><code class="inline">exit</code> — قفل الجلسة.</li>
+</ul>
+
+<div class="note"><b>نصيحة:</b> متحفظش الأوامر. جرّبها مرة على ملفاتك وعلى جهازك، واكتب جنبها سطر واحد بالعربي بتقول فيه هي بتعمل إيه. اللي كتبته بإيدك مش بتنساه.</div>
+<div class="note note-red"><b>تحذير:</b> أوامر الشبكة هنا للتعلم على أجهزتك أو معمل تدريب. أي استخدام على أنظمة مش بتاعتك من غير إذن مكتوب مخالف للقانون.</div>
+</article>
+  <div class="band" style="margin-bottom:50px">
+    <div>
+      <h2>عايز تكمّل عملي؟</h2>
+      <p>المختبر فيه تمارين وسيناريوهات بتتحل على أجهزتك.</p>
+    </div>
+    <a class="btn" href="lab.html">شوف المختبر</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تنبيه:</b> كل المحتوى هنا للتعلم والدفاع فقط. أي استخدام للأدوات على أنظمة أو حسابات مش بتاعتك من غير إذن مكتوب مخالف للقانون.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>مختبر كوبرا<small>COBRA LAB</small></span></a>
+        <p>منصة عربية لتعلم الأمن السيبراني خطوة بخطوة: أساسيات، تطبيق عملي، ومحتوى بيتكتب من التجربة.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="articles.html">المقالات</a></li>
+          <li><a href="lab.html">المختبر</a></li>
+          <li><a href="about.html">عن المختبر</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تابعنا</h4>
+        <ul><li><a href="https://www.youtube.com/@Cobracod6" target="_blank" rel="noopener">يوتيوب — Cobra code</a></li><li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li><li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li><li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">قناة كوبرا اليوتيوبر</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> مختبر كوبرا — cobracode.dev</span>
+      <span>learn // practice // defend</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
