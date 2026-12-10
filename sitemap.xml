@@ -6,7 +6,9 @@
   <url><loc>https://cobracode.dev/about.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cobracode.dev/contact.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cobracode.dev/privacy.html</loc><changefreq>weekly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://cobracode.dev/what-is-cybersecurity.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cobracode.dev/start-without-cert.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cobracode.dev/best-certifications.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cobracode.dev/termux-setup.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cobracode.dev/termux-20-commands.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
