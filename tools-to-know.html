@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات لازم تعرفها في الأمن السيبراني — مختبر كوبرا</title>
+<meta name="description" content="الأدوات اللي بتشتغل بيها فعلًا، كل واحدة بتعمل إيه وإمتى تستخدمها، وإزاي تتعلمها في معمل تملكه.">
+<link rel="canonical" href="https://cobracode.dev/tools-to-know.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مختبر كوبرا">
+<meta property="og:title" content="أدوات لازم تعرفها في الأمن السيبراني — مختبر كوبرا">
+<meta property="og:description" content="الأدوات اللي بتشتغل بيها فعلًا، كل واحدة بتعمل إيه وإمتى تستخدمها، وإزاي تتعلمها في معمل تملكه.">
+<meta property="og:url" content="https://cobracode.dev/tools-to-know.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"أدوات لازم تعرفها في الأمن السيبراني","description":"الأدوات اللي بتشتغل بيها فعلًا، كل واحدة بتعمل إيه وإمتى تستخدمها، وإزاي تتعلمها في معمل تملكه.","inLanguage":"ar","author":{"@type":"Person","name":"Cobra Lab"},"mainEntityOfPage":"https://cobracode.dev/tools-to-know.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>مختبر كوبرا<small>COBRA LAB</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="articles.html">المقالات</a></li><li><a href="lab.html">المختبر</a></li><li><a href="about.html">عن المختبر</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <div class="article-head">
+    <span class="kicker">// أدوات</span>
+    <h1>أدوات لازم تعرفها في الأمن السيبراني</h1>
+    <div class="meta"><span>12 دقايق قراءة</span><span>·</span><span>مختبر كوبرا</span></div>
+  </div>
+  <article class="article">
+<p>في مئات الأدوات في المجال، ومحدش يعرفهم كلهم. المحترفين بيعرفوا حاجة أهم: يعرفوا <b>السؤال</b>، وبعدها يجيبوا الأداة المناسبة. المقال ده بيجمع الأدوات الأساسية اللي بتقابلك في أي مسار، مع وظيفة كل واحدة.</p>
+<div class="note"><b>قاعدة قبل أي أداة:</b> استخدمها على أجهزة تملكها، أو على معمل تدريبي، أو على نطاق مكتوب فيه إذن واضح. استخدام أدوات الفحص على شبكة أو حساب مش بتاعك جريمة في القانون المصري وفي كل مكان تقريبًا، حتى لو «مجرد تجربة».</div>
+
+<h2>1. فحص الشبكة وفهمها</h2>
+<h3>nmap</h3>
+<p>الأداة الأشهر لمعرفة الأجهزة والخدمات المفتوحة على شبكة. بتجاوب على سؤال: إيه الشغال على الجهاز ده؟ بتستخدمها في معمل عندك أو في اختبار بإذن، عشان تحدد سطح الهجوم وتقفله.</p>
+<h3>ss وnetstat</h3>
+<p>بيوروك الاتصالات المفتوحة على جهازك انت: مين متصل، وعلى أي بورت، ومين الطرف التاني. أول أداة تشتغل بيها لو شاكك إن في حاجة بتتكلم مع سيرفر غريب.</p>
+<h3>dig وnslookup</h3>
+<p>للاستعلام عن الـDNS: الدومين بيروح على أي IP، وإيه السجلات بتاعته. مفيدة في فهم مشاكل الاتصال وفي كشف التوجيه الغلط.</p>
+
+<h2>2. تحليل الترافيك</h2>
+<h3>tcpdump</h3>
+<p>بيلتقط الحزم من سطر الأوامر. خفيف وبيشتغل على أي لينكس، وممكن تشغله على تيرمكس في نطاق ضيق لفهم ترافيك جهازك.</p>
+<h3>Wireshark</h3>
+<p>نفس الفكرة بواجهة رسومية وفلاتر قوية. لما تفهمه صح، بتشوف بعينك إيه اللي بيحصل في الشبكة: طلب، رد، مصافحة TLS، وإعادة إرسال. من أهم المهارات في المسار الدفاعي.</p>
+
+<h2>3. أدوات الويب</h2>
+<h3>أدوات المتصفح (F12)</h3>
+<p>أقوى أداة مجانية ومحدش بيستخدمها كفاية: تبويب Network بيوريك كل طلب، وApplication بيوريك الكوكيز والتخزين، وConsole بيوريك الأخطاء. ابدأ من هنا قبل أي أداة تانية.</p>
+<h3>curl</h3>
+<p>بتكلم السيرفر من سطر الأوامر: تشوف الهيدرز، تجرب طلب POST، وتفهم الفرق بين GET وPOST. أساس لازم تعرفه قبل أي أداة ويب تانية.</p>
+<h3>Burp Suite (النسخة المجتمعية) وOWASP ZAP</h3>
+<p>بروكسي بيقف بين المتصفح والسيرفر عشان تشوف الطلبات وتعدلها وتعيد إرسالها. دي أدوات اختبار التطبيقات الأساسية، ومجانية في نسخ البداية. تستخدمها على تطبيق بتاعك أو معمل تدريبي زي DVWA.</p>
+
+<h2>4. أدوات لينكس اليومية</h2>
+<p>المحترفين بيقضوا وقت أطول في الأدوات دي أكتر من أي أداة «اختراق»:</p>
+<ul>
+  <li><code class="inline">grep</code> للبحث في السجلات والملفات، مع <code class="inline">-r</code> و<code class="inline">-i</code>.</li>
+  <li><code class="inline">find</code> للوصول لملف بمواصفاته: الحجم، التاريخ، الصلاحيات.</li>
+  <li><code class="inline">awk</code> و<code class="inline">cut</code> لتقطيع مخرجات طويلة واستخراج الأعمدة اللي تهمك.</li>
+  <li><code class="inline">ps</code> و<code class="inline">top</code> لمعرفة إيه الشغال على الجهاز.</li>
+  <li><code class="inline">lsof</code> لمعرفة مين فاتح أي ملف أو بورت.</li>
+  <li><code class="inline">journalctl</code> لقراءة سجلات النظام على أنظمة systemd.</li>
+  <li><code class="inline">chmod</code> و<code class="inline">chown</code> للصلاحيات، ودي مسؤولية أمنية قبل ما تكون أمر.</li>
+</ul>
+
+<h2>5. إدارة كلمات السر</h2>
+<p>مدير كلمات سر (Bitwarden أو 1Password أو حتى KeePass) مش رفاهية، ده أهم أداة أمنية ليك شخصيًا. بيخليك تستخدم كلمة سر مختلفة وقوية لكل موقع، وده اللي بيمنع سلسلة الاختراقات اللي بتبدأ من موقع صغير.</p>
+
+<h2>6. فحص الملفات المشبوهة</h2>
+<ul>
+  <li><b>VirusTotal:</b> ترفع الملف أو الهاش وتشوف نتيجة عشرات محركات الفحص. متعتمدش على نتيجة واحدة، بس هي بداية سريعة.</li>
+  <li><b>بيئات رملية (sandbox):</b> تشغل الملف في بيئة معزولة وتشوف بيتصرف إزاي من غير ما تخاطر بجهازك.</li>
+  <li><b>الهاش (SHA256):</b> بتقارن الملف ببصمته، عشان تعرف لو نفس الملف اتغير ولو بحرف.</li>
+</ul>
+
+<h2>7. المراقبة والسجلات</h2>
+<ul>
+  <li><b>Wazuh:</b> نظام مفتوح المصدر لمراقبة الأجهزة والسجلات وكشف التسلل، ومناسب جدًا لمعمل صغير.</li>
+  <li><b>ELK (Elasticsearch وLogstash وKibana):</b> لتجميع السجلات والبحث فيها بصريًا.</li>
+  <li><b>Suricata:</b> كشف تطفل على الشبكة بقواعد جاهزة.</li>
+</ul>
+<p>المهارة الحقيقية هنا مش تركيب الأداة، هي إنك تقرا سجل وتعرف تحكي حكاية: إيه اللي حصل، إمتى، ومن فين.</p>
+
+<h2>8. معمل التدريب</h2>
+<ul>
+  <li><b>VirtualBox أو VMware:</b> تشغل أنظمة وهمية على جهازك من غير ما تخرب نظامك الأساسي.</li>
+  <li><b>Kali Linux:</b> توزيعة فيها الأدوات مجمعة. مفيدة كبيئة معمل، مش ضرورية كاستخدام يومي.</li>
+  <li><b>TryHackMe وHack The Box:</b> معامل جاهزة بمنهج مرتب، ودي أسرع طريق للتعلم المنظم.</li>
+</ul>
+
+<h2>9. التوثيق</h2>
+<p>أداة زي Obsidian أو Notion أو حتى ملف Markdown عادي هتفرق في شغلك أكتر من أداة فحص جديدة. اللي مش مكتوب، مش موجود. كل غرفة تحلها، اكتب: السؤال، اللي جربته، اللي فشل، والنتيجة.</p>
+
+<h2>إزاي تتعلم أداة جديدة صح</h2>
+<ol>
+  <li>اقرا <code class="inline">man</code> أو <code class="inline">--help</code> الأول. أغلب الناس بتنسى إن ده موجود.</li>
+  <li>شوف الخيارات الأساسية بس، ومتحفظش كل حاجة.</li>
+  <li>جرّبها في معمل على هدف انت مالكه.</li>
+  <li>اكتب سطرين عن إمتى تستخدمها وإمتى لأ.</li>
+</ol>
+
+<h2>الخلاصة</h2>
+<p>محتاج تعرف عشرين أداة كويس، مش مية أداة بشكل سطحي. ابدأ بأدوات لينكس والشبكات والمتصفح، وبعدين اختار الأدوات اللي بتخدم تخصصك انت. والأهم: الأداة وسيلة، والفهم هو اللي بيفرق.</p>
+
+<div class="note">عايز تطبق؟ اقرا <a href="termux-setup.html">تجهيز تيرمكس</a> و<a href="termux-20-commands.html">20 أمر تيرمكس</a>، وابدأ معمل صغير على جهازك.</div>
+</article>
+  <div class="band" style="margin-bottom:50px">
+    <div>
+      <h2>عايز تكمّل عملي؟</h2>
+      <p>المختبر فيه تمارين وسيناريوهات بتتحل على أجهزتك.</p>
+    </div>
+    <a class="btn" href="lab.html">شوف المختبر</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تنبيه:</b> كل المحتوى هنا للتعلم والدفاع فقط. أي استخدام للأدوات على أنظمة أو حسابات مش بتاعتك من غير إذن مكتوب مخالف للقانون.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>مختبر كوبرا<small>COBRA LAB</small></span></a>
+        <p>منصة عربية لتعلم الأمن السيبراني خطوة بخطوة: أساسيات، تطبيق عملي، ومحتوى بيتكتب من التجربة.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="articles.html">المقالات</a></li>
+          <li><a href="lab.html">المختبر</a></li>
+          <li><a href="about.html">عن المختبر</a></li>
+          <li><a href="terms.html">الشروط</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تابعنا</h4>
+        <ul><li><a href="https://www.youtube.com/@Cobracod6" target="_blank" rel="noopener">يوتيوب — Cobra code</a></li><li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li><li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li><li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">قناة كوبرا اليوتيوبر</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> مختبر كوبرا — cobracode.dev</span>
+      <span>learn // practice // defend</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
