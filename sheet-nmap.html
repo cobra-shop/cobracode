@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أوامر nmap اللي بتستخدمها فعلًا | مختبر كوبرا</title>
+<meta name="description" content="من اكتشاف الأجهزة على شبكتك لحد قراءة النتيجة وحفظ التقرير. اقراه هنا أو احفظه PDF.">
+<link rel="canonical" href="https://cobracode.dev/sheet-nmap.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مختبر كوبرا">
+<meta property="og:title" content="أوامر nmap اللي بتستخدمها فعلًا | مختبر كوبرا">
+<meta property="og:description" content="من اكتشاف الأجهزة على شبكتك لحد قراءة النتيجة وحفظ التقرير. اقراه هنا أو احفظه PDF.">
+<meta property="og:url" content="https://cobracode.dev/sheet-nmap.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("cobra-theme")==="light"){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.sheet h2{font-size:1.15rem;margin-top:26px}
+.sheet table{width:100%;border-collapse:collapse;margin:0 0 14px}
+.sheet th,.sheet td{text-align:right;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.92rem}
+.sheet th{background:rgba(0,255,156,.07);color:var(--green);font-size:.84rem}
+.sheet code{font-family:var(--mono);direction:ltr;display:inline-block;background:rgba(0,255,156,.08);
+  border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.86em;color:var(--green-2)}
+.sheet pre{direction:ltr;text-align:left;background:#060a0e;border:1px solid var(--line);border-radius:10px;
+  padding:12px;font-family:var(--mono);font-size:.8rem;color:#c8dbd2;overflow-x:auto}
+.sheet ul{padding-inline-start:22px}
+@media print{
+  .site-header,.site-footer,.no-print,.sheet-actions{display:none!important}
+  body{background:#fff!important;color:#111!important;font-size:10.5pt}
+  h1,h2,h3{color:#0a1a13!important}
+  .sheet th{background:#f2f8f5!important;color:#006c43!important}
+  .sheet td,.sheet th{border-bottom:1px solid #d7e2dc!important;color:#16221c!important}
+  .sheet code{background:#f4f8f6!important;color:#00563a!important;border-color:#d7e2dc!important}
+  .sheet pre{background:#fff!important;color:#111!important;border:1px solid #ccc!important}
+  .note,.warn{border:1px solid #ccc!important;background:#fff!important;color:#111!important}
+  .article-head{padding-top:0}
+  a{color:#111!important;text-decoration:none}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>مختبر كوبرا<small>COBRA LAB</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="articles.html">المقالات</a></li><li><a href="free.html">موارد مجانية</a></li><li><a href="lab.html">المختبر</a></li><li><a href="about.html">عن المختبر</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="الوضع الليلي / النهاري">
+        <span class="ic-sun" aria-hidden="true">☀</span><span class="ic-moon" aria-hidden="true">☾</span>
+      </button>
+      <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <div class="article-head">
+    <span class="kicker">// مرجع nmap السريع</span>
+    <h1>أوامر nmap اللي بتستخدمها فعلًا</h1>
+    <p style="color:var(--muted)">من اكتشاف الأجهزة على شبكتك لحد قراءة النتيجة وحفظ التقرير. اقراه هنا أو احفظه PDF.</p>
+  </div>
+  <div class="sheet-actions no-print" style="margin:18px 0 8px">
+  <button class="btn" type="button" onclick="window.print()">احفظها PDF 🖨</button>
+</div>
+
+  <article class="article sheet" style="max-width:900px">
+
+<div class="warn"><b>النطاق أولًا:</b> nmap بيبعت حزم لجهاز. شغّله على شبكتك انت أو على نطاق مكتوب فيه إذن. فحص شبكة الجيران أو سيرفر مش بتاعك جريمة حتى لو «مجرد تجربة».</div>
+
+<h2>١. أوامر الاكتشاف الأساسية</h2>
+<table>
+<tr><th>الأمر</th><th>بيعمل إيه</th></tr>
+<tr><td><code>nmap -sn 192.168.1.0/24</code></td><td>معرفة الأجهزة الحية على الشبكة بدون فحص بورتات (ping scan)</td></tr>
+<tr><td><code>nmap -Pn 192.168.1.10</code></td><td>تخطي مرحلة الاكتشاف، مفيد لو الجهاز بيمنع ping</td></tr>
+<tr><td><code>nmap -p 22,80,443 192.168.1.10</code></td><td>فحص بورتات محددة</td></tr>
+<tr><td><code>nmap -p- 192.168.1.10</code></td><td>فحص كل البورتات (بطيء)</td></tr>
+<tr><td><code>nmap --top-ports 100 192.168.1.10</code></td><td>أشهر ١٠٠ بورت (أسرع من الكل)</td></tr>
+<tr><td><code>nmap -sV 192.168.1.10</code></td><td>محاولة معرفة إصدار الخدمة الشغالة على البورت</td></tr>
+<tr><td><code>nmap -O 192.168.1.10</code></td><td>تخمين نظام التشغيل (مش دقيق دايمًا)</td></tr>
+<tr><td><code>nmap -A 192.168.1.10</code></td><td>الكل مع بعض: إصدارات + نظام + سكربتات افتراضية (صوته عالي)</td></tr>
+</table>
+
+<h2>٢. التحكم في السرعة والصوت</h2>
+<table>
+<tr><th>الأمر</th><th>بيعمل إيه</th></tr>
+<tr><td><code>-T0</code> … <code>-T5</code></td><td>من الأبطأ والأهدأ (<code>T0</code>) للأسرع والأوضح (<code>T5</code>). ابدأ بـ<code>-T3</code> أو <code>-T4</code></td></tr>
+<tr><td><code>--max-rate 50</code></td><td>تحديد أقصى عدد حزم في الثانية</td></tr>
+<tr><td><code>--reason</code></td><td>يوضح سبب اعتبار البورت مفتوح أو مقفول</td></tr>
+<tr><td><code>-v</code> / <code>-vv</code></td><td>تفاصيل أكتر أثناء التشغيل</td></tr>
+</table>
+
+<h2>٣. الحفظ والتقارير</h2>
+<table>
+<tr><th>الأمر</th><th>بيعمل إيه</th></tr>
+<tr><td><code>-oN scan.txt</code></td><td>حفظ النتيجة نص عادي</td></tr>
+<tr><td><code>-oX scan.xml</code></td><td>حفظ بصيغة XML (بتتقرا بالسكربتات)</td></tr>
+<tr><td><code>-oA report</code></td><td>حفظ بكل الصيغ في نفس الوقت</td></tr>
+<tr><td><code>-iL targets.txt</code></td><td>قراءة الأهداف من ملف</td></tr>
+</table>
+
+<h2>٤. سكربتات NSE (مختارة)</h2>
+<table>
+<tr><th>الأمر</th><th>بيعمل إيه</th></tr>
+<tr><td><code>--script http-headers</code></td><td>قراءة هيدرز الرد لموقعك أو جهازك</td></tr>
+<tr><td><code>--script ssl-enum-ciphers -p 443</code></td><td>معرفة إصدارات TLS اللي السيرفر بيقبلها</td></tr>
+<tr><td><code>--script http-security-headers</code></td><td>التحقق من هيدرز الحماية في موقعك</td></tr>
+<tr><td><code>--script vulners</code></td><td>مقارنة الإصدارات بقاعدة ثغرات معروفة (يحتاج تنزيل قاعدة)</td></tr>
+</table>
+
+<h2>٥. إزاي تقرا النتيجة</h2>
+<table>
+<tr><th>الحالة</th><th>المعنى</th></tr>
+<tr><td><b>open</b></td><td>خدمة شغالة ومستقبلة اتصالات — دي اللي بتحتاج تراجعها وتقفل اللي مش لازم</td></tr>
+<tr><td><b>closed</b></td><td>الجهاز رد وقال البورت مقفول</td></tr>
+<tr><td><b>filtered</b></td><td>في حاجة (جدار ناري) بتمنع الرد — مش معناه إن البورت مقفول</td></tr>
+</table>
+
+<div class="note"><b>الاستخدام الدفاعي:</b> شغّل <code>nmap -sn</code> على شبكتك المنزلية كل فترة، وشوف لو في جهاز مش عارفه. وكاميرا IP أو راوتر بكلمة سر افتراضية بيتحول لثغرة في بيتك.</div>
+
+  </article>
+  <div class="note no-print" style="max-width:820px;margin-bottom:40px">
+    <b>عايز تكمّل؟</b> المختبر فيه كورس بايثون لأمن المعلومات والاختبار المصرح بيه، بفيديوهات مسجلة وجروب تيليجرام خاص.
+    <a href="lab.html">شوف المختبر</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تنبيه:</b> كل المحتوى هنا للتعلم والدفاع فقط. أي استخدام للأدوات على أنظمة أو حسابات مش بتاعتك من غير إذن مكتوب مخالف للقانون.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>مختبر كوبرا<small>COBRA LAB</small></span></a>
+        <p>منصة عربية لتعلم الأمن السيبراني خطوة بخطوة: أساسيات، تطبيق عملي، ومحتوى بيتكتب من التجربة.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="articles.html">المقالات</a></li>
+          <li><a href="free.html">موارد مجانية</a></li>
+          <li><a href="lab.html">المختبر</a></li>
+          <li><a href="about.html">عن المختبر</a></li>
+          <li><a href="terms.html">الشروط</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تابعنا</h4>
+        <ul><li><a href="https://www.youtube.com/@Cobracod6" target="_blank" rel="noopener">يوتيوب — Cobra code</a></li><li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li><li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li><li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">قناة كوبرا اليوتيوبر</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> مختبر كوبرا — cobracode.dev</span>
+      <span>learn // practice // defend</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
