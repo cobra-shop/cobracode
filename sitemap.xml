@@ -4,6 +4,9 @@
   <url><loc>https://cobracode.dev/articles.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://cobracode.dev/free.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://cobracode.dev/lab.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://cobracode.dev/sheet-termux.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cobracode.dev/sheet-nmap.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cobracode.dev/sheet-python.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cobracode.dev/join.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cobracode.dev/pay-egypt.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cobracode.dev/pay-intl.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
