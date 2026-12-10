@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إزاي تثبت Termux وتجهزه من الصفر — مختبر كوبرا</title>
+<meta name="description" content="من تحميل النسخة الصح لآخر إعداد: الحزم الأساسية، الوصول للملفات، SSH، وسيرفر محلي على الموبايل.">
+<link rel="canonical" href="https://cobracode.dev/termux-setup.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مختبر كوبرا">
+<meta property="og:title" content="إزاي تثبت Termux وتجهزه من الصفر — مختبر كوبرا">
+<meta property="og:description" content="من تحميل النسخة الصح لآخر إعداد: الحزم الأساسية، الوصول للملفات، SSH، وسيرفر محلي على الموبايل.">
+<meta property="og:url" content="https://cobracode.dev/termux-setup.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"إزاي تثبت Termux وتجهزه من الصفر","description":"من تحميل النسخة الصح لآخر إعداد: الحزم الأساسية، الوصول للملفات، SSH، وسيرفر محلي على الموبايل.","inLanguage":"ar","author":{"@type":"Person","name":"Cobra Lab"},"mainEntityOfPage":"https://cobracode.dev/termux-setup.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark">🐍</span>
+      <span>مختبر كوبرا<small>COBRA LAB</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية"><ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="articles.html">المقالات</a></li><li><a href="lab.html">المختبر</a></li><li><a href="about.html">عن المختبر</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+    <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <div class="article-head">
+    <span class="kicker">// تيرمكس</span>
+    <h1>إزاي تثبت Termux وتجهزه من الصفر</h1>
+    <div class="meta"><span>8 دقايق قراءة</span><span>·</span><span>مختبر كوبرا</span></div>
+  </div>
+  <article class="article">
+<p>تيرمكس مش مجرد «تطبيق تيرمنال». هو بيئة لينكس حقيقية جوه الموبايل، من غير روت. لو ظبطته صح من الأول، هيبقى معاك معمل كامل في جيبك. المشكلة إن أغلب الناس بتحمله من مكان غلط وبعدين تقول «مش شغال».</p>
+
+<h2>١. حمّله من F-Droid، مش من Google Play</h2>
+<p>نسخة Google Play قديمة ومش بتتحدث، وبتديك أخطاء غريبة في الحزم. النسخة الرسمية اللي بتتحدث هي من F-Droid:</p>
+<ul>
+  <li>نزّل تطبيق F-Droid من الموقع الرسمي <code class="inline">f-droid.org</code>.</li>
+  <li>افتح F-Droid وابحث عن <code class="inline">Termux</code>.</li>
+  <li>ثبّته، ولو كان عندك نسخة من Play، شيلها الأول عشان التثبيت ميتعارضش.</li>
+</ul>
+<div class="note note-warn"><b>مهم:</b> متحملش APK من مواقع تانية. نسخة معدلة معناها إن حد تاني بيتحكم في البيئة اللي هتشتغل فيها.</div>
+
+<h2>٢. أول أمر بعد التثبيت</h2>
+<p>افتح تيرمكس واكتب:</p>
+<pre>pkg update &amp;&amp; pkg upgrade -y</pre>
+<p>ده بيحدث قوائم الحزم ويثبت التحديثات. أول مرة ممكن ياخد دقايق، ولو سألك عن ملفات الإعدادات اختار الافتراضي (Enter).</p>
+
+<h2>٣. وصّل تيرمكس بملفات الموبايل</h2>
+<pre>termux-setup-storage</pre>
+<p>هيظهرلك إذن، اقبله. بعدها هتلاقي مجلد <code class="inline">~/storage</code> فيه اختصارات للصور والتنزيلات. من غير الخطوة دي مش هتقدر تقرا ملف من خارج تيرمكس.</p>
+
+<h2>٤. الحزم الأساسية اللي بتحتاجها فعلاً</h2>
+<pre>pkg install -y git python nano openssh curl wget tar unzip</pre>
+<ul>
+  <li><code class="inline">git</code> — تسحب مشاريع وتتابع تعديلاتك.</li>
+  <li><code class="inline">python</code> — السكريبتات والأدوات الصغيرة.</li>
+  <li><code class="inline">nano</code> — محرر نصوص بسيط تشتغل بيه من التيرمنال.</li>
+  <li><code class="inline">openssh</code> — اتصال بسيرفرات، وتشغيل sshd لو حبيت.</li>
+  <li><code class="inline">curl</code> و<code class="inline">wget</code> — تنزيل ملفات واختبار اتصال.</li>
+</ul>
+<p>لو محتاج تشوف حزمة معينة: <code class="inline">pkg search nmap</code>، ولو عايز تعرف إيه اللي جوه حزمة: <code class="inline">pkg files nmap</code>.</p>
+
+<h2>٥. نظّم شكل التيرمنال</h2>
+<p>الملف <code class="inline">~/.bashrc</code> بيتنفذ مع كل جلسة. ضيف فيه اختصارات بتوفر عليك كتابة:</p>
+<pre>nano ~/.bashrc
+
+alias ll='ls -la'
+alias up='pkg update &amp;&amp; pkg upgrade -y'
+alias gs='git status'</pre>
+<p>احفظ (Ctrl+O ثم Enter) واخرج (Ctrl+X)، وبعدين:</p>
+<pre>source ~/.bashrc</pre>
+
+<h2>٦. مفتاح SSH — مرة واحدة وتريح</h2>
+<pre>ssh-keygen -t ed25519 -C "cobra@termux"
+cat ~/.ssh/id_ed25519.pub</pre>
+<p>الأمر الأول بيولد مفتاح، والتاني بيطبع المفتاح العام اللي بتحطه في GitHub أو في السيرفر. المفتاح الخاص (<code class="inline">id_ed25519</code>) ميتشاركش مع حد أبدًا.</p>
+
+<h2>٧. سيرفر محلي في ثانية</h2>
+<p>عايز تشوف صفحة HTML من الموبايل نفسه؟ من المجلد اللي فيه الملفات:</p>
+<pre>python -m http.server 8080</pre>
+<p>وبعدين افتح المتصفح على <code class="inline">http://127.0.0.1:8080</code>. ده مفيد جدًا وانت بتتعلم ويب، وبيوريك إزاي السيرفر بيبعت الملفات.</p>
+
+<h2>٨. مشاكل شائعة وحلولها</h2>
+<h3>خطأ SSL أو شهادة</h3>
+<pre>pkg upgrade -y
+termux-change-repo</pre>
+<p>الأمر التاني بيخليك تختار مرآة (mirror) للحزم؛ اختار أقرب واحدة ولو واحدة فشلت جرب التانية.</p>
+<h3>«Unable to locate package»</h3>
+<p>معناها إن قوائم الحزم قديمة. اعمل <code class="inline">pkg update</code> الأول، وبعدين ثبّت تاني. ولو الحزمة مش موجودة خالص، اتأكد من اسمها بالظبط بـ<code class="inline">pkg search</code>.</p>
+<h3>مش قادر أوصل للملفات</h3>
+<p>شغّل <code class="inline">termux-setup-storage</code> تاني، واتأكد إنك وافقت على الإذن من إعدادات أندرويد للتطبيق.</p>
+<h3>النسخ واللصق</h3>
+<p>اضغط ضغطة طويلة على الشاشة، أو استخدم زرار النسخ في الكيبورد. في تيرمكس الإفتراضي: ضغطة طويلة بتفتح قائمة فيها Copy/Paste.</p>
+
+<h2>٩. وسّع تيرمكس بـ Termux:API</h2>
+<p>لو عايز تيرمكس يوصل لحاجات الموبايل (إشعارات، كاميرا، بطارية، الموقع)، ثبّت حزمة <code class="inline">termux-api</code> من تيرمكس، وتطبيق Termux:API من F-Droid. بعدها أوامر زي <code class="inline">termux-battery-status</code> و<code class="inline">termux-notification</code> بتشتغل.</p>
+
+<h2>١٠. آخر خطوة: نظّم شغلك</h2>
+<pre>mkdir -p ~/lab/{tools,notes,scripts}
+cd ~/lab
+git init</pre>
+<p>من أول يوم، خلي كل حاجة في مكان معروف، وسجّل ملاحظاتك في ملف نصي بسيط. اللي بتكتبه النهاردة هتنقذه بعد شهر.</p>
+
+<div class="note"><b>الخلاصة:</b> نسخة F-Droid، تحديث، وصول للملفات، حزم أساسية، SSH، وسيرفر محلي. لو وصلت للخطوة ١٠، عندك بيئة شغل حقيقية على الموبايل.</div>
+</article>
+  <div class="band" style="margin-bottom:50px">
+    <div>
+      <h2>عايز تكمّل عملي؟</h2>
+      <p>المختبر فيه تمارين وسيناريوهات بتتحل على أجهزتك.</p>
+    </div>
+    <a class="btn" href="lab.html">شوف المختبر</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-warn"><b>تنبيه:</b> كل المحتوى هنا للتعلم والدفاع فقط. أي استخدام للأدوات على أنظمة أو حسابات مش بتاعتك من غير إذن مكتوب مخالف للقانون.</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">🐍</span><span>مختبر كوبرا<small>COBRA LAB</small></span></a>
+        <p>منصة عربية لتعلم الأمن السيبراني خطوة بخطوة: أساسيات، تطبيق عملي، ومحتوى بيتكتب من التجربة.</p>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="articles.html">المقالات</a></li>
+          <li><a href="lab.html">المختبر</a></li>
+          <li><a href="about.html">عن المختبر</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تابعنا</h4>
+        <ul><li><a href="https://www.youtube.com/@Cobracod6" target="_blank" rel="noopener">يوتيوب — Cobra code</a></li><li><a href="https://t.me/cobra_elyoutuber" target="_blank" rel="noopener">تيليجرام</a></li><li><a href="https://www.instagram.com/hamo_elyoutuber" target="_blank" rel="noopener">انستجرام</a></li><li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">قناة كوبرا اليوتيوبر</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> مختبر كوبرا — cobracode.dev</span>
+      <span>learn // practice // defend</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
