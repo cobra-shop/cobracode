@@ -1,3 +1,16 @@
+/* Google Analytics 4 — Cobra Code (cobracode.dev) */
+(function () {
+  var GA_ID = 'G-TXVSSXRDL7';
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_ID);
+})();
+
 (function () {
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
