@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أوامر تيرمكس الأساسية | مختبر كوبرا</title>
-<meta name="description" content="شيت مرجعي سريع: التجهيز، الملفات، الشبكة، والعمليات. اقراه هنا أو احفظه PDF واطبعه.">
+<title>أوامر تيرمكس: الشرح الكامل وشيت جاهز | مختبر كوبرا</title>
+<meta name="description" content="أوامر تيرمكس اللي بتستخدمها فعلًا: التجهيز، الملفات، الشبكة، الأدوات، وأسئلة شائعة. اقراه هنا أو احفظه PDF.">
 <link rel="canonical" href="https://cobracode.dev/sheet-termux.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="مختبر كوبرا">
-<meta property="og:title" content="أوامر تيرمكس الأساسية | مختبر كوبرا">
-<meta property="og:description" content="شيت مرجعي سريع: التجهيز، الملفات، الشبكة، والعمليات. اقراه هنا أو احفظه PDF واطبعه.">
+<meta property="og:title" content="أوامر تيرمكس: الشرح الكامل وشيت جاهز | مختبر كوبرا">
+<meta property="og:description" content="أوامر تيرمكس اللي بتستخدمها فعلًا: التجهيز، الملفات، الشبكة، الأدوات، وأسئلة شائعة. اقراه هنا أو احفظه PDF.">
 <meta property="og:url" content="https://cobracode.dev/sheet-termux.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#05070a">
@@ -66,7 +66,7 @@
   <div class="article-head">
     <span class="kicker">// المرجع السريع لأوامر تيرمكس</span>
     <h1>أوامر تيرمكس الأساسية</h1>
-    <p style="color:var(--muted)">شيت مرجعي سريع: التجهيز، الملفات، الشبكة، والعمليات. اقراه هنا أو احفظه PDF واطبعه.</p>
+    <p style="color:var(--muted)">أوامر تيرمكس اللي بتستخدمها كل يوم، من التجهيز للأدوات، مع أسئلة شائعة. اقراه هنا أو احفظه PDF.</p>
   </div>
   <div class="sheet-actions no-print" style="margin:18px 0 8px">
   <button class="btn" type="button" onclick="window.print()">احفظها PDF 🖨</button>
@@ -131,6 +131,53 @@
 </table>
 
 <div class="note"><b>نصيحة:</b> أي أمر مش فاهمه، اكتب <code>man &lt;الأمر&gt;</code> أو <code>&lt;الأمر&gt; --help</code> الأول قبل ما تشغله. وأي أمر بيحذف أو بيعدّل، جرّبه على ملف تجريبي قبل ملفاتك.</div>
+
+<h2>٥. تثبيت أدوات مفيدة</h2>
+<table>
+<tr><th>الأمر</th><th>بيعمل إيه</th></tr>
+<tr><td><code>pkg install git</code></td><td>نسخ مشاريع من GitHub</td></tr>
+<tr><td><code>pkg install python</code></td><td>بايثون وpip</td></tr>
+<tr><td><code>pkg install nodejs</code></td><td>Node.js وnpm</td></tr>
+<tr><td><code>pkg install curl wget</code></td><td>تنزيل ملفات وفحص ردود السيرفرات</td></tr>
+<tr><td><code>pkg install nano</code></td><td>محرر نصوص بسيط جوه الطرفية</td></tr>
+<tr><td><code>pkg install openssh</code></td><td>ssh وscp للاتصال بأجهزة تانية</td></tr>
+<tr><td><code>pkg install tmux</code></td><td>جلسات تفضل شغالة حتى لو قفلت التطبيق</td></tr>
+<tr><td><code>pkg install golang</code></td><td>أدوات الاستطلاع المكتوبة بـGo</td></tr>
+<tr><td><code>pkg install proot-distro</code></td><td>توزيعة لينكس كاملة جوه تيرمكس</td></tr>
+</table>
+
+<h2>٦. التخزين والوصول لملفات الموبايل</h2>
+<pre><code>termux-setup-storage
+ls ~/storage
+cd ~/storage/downloads
+cp report.txt ~/storage/shared/</code></pre>
+<p>الأمر الأول بيطلب إذن الوصول للملفات. بعده بيبقى عندك مجلد <code class="inline">~/storage</code> فيه اختصارات للتحميلات والصور والمجلد المشترك.</p>
+
+<h2>٧. جلسات tmux: تفضل شغال لو قفلت التطبيق</h2>
+<pre><code>pkg install tmux
+tmux new -s work
+# اطلع من الجلسة: Ctrl+B بعدها D
+tmux attach -t work</code></pre>
+<p>مفيدة لو بتعمل سكان طويل أو بتنزّل حاجة، عشان العملية متقفش لما تقفل تيرمكس.</p>
+
+<h2>٨. مشاكل شائعة وحلولها</h2>
+<table>
+<tr><th>المشكلة</th><th>الحل</th></tr>
+<tr><td><code>Unable to locate package</code></td><td>اعمل <code>pkg update</code> الأول، وبعدين <code>pkg search الاسم</code> وشوف الاسم الصح</td></tr>
+<tr><td><code>Permission denied</code> وانت بتكتب في /sdcard</td><td>اعمل <code>termux-setup-storage</code> ووافق على الإذن</td></tr>
+<tr><td>التنزيل بيقف لما الشاشة تتقفل</td><td>اعمل <code>termux-wake-lock</code> قبل ما تسيبه</td></tr>
+<tr><td>الحزم مش بتتحدث</td><td>شيل تيرمكس من Google Play ونزّله من F-Droid</td></tr>
+</table>
+
+<h2>أسئلة شائعة</h2>
+<h3>أنزّل تيرمكس من فين؟</h3>
+<p>من F-Droid أو من صفحة الإصدارات على GitHub. نسخة Google Play قديمة ومش بتتحدث، وأغلب مشاكل «الأمر مش موجود» سببها النسخة دي.</p>
+<h3>هل محتاج روت؟</h3>
+<p>لأ. تيرمكس بيعمل كل حاجة من غير روت. الحاجات اللي محتاجة روت قليلة ومحددة، زي التقاط الحزم على كل الواجهات ووضع المراقبة في الواي فاي.</p>
+<h3>إيه الفرق بين تيرمكس وكالي؟</h3>
+<p>تيرمكس تطبيق طرفية على أندرويد، وكالي توزيعة لينكس كاملة بأدوات أمن. ينفع تشغّل كالي جوه تيرمكس، والطريقة في <a href="kali-termux.html">تثبيت كالي لينكس على تيرمكس</a>.</p>
+<h3>إزاي أنقل ملف من الموبايل لتيرمكس؟</h3>
+<p>بعد <code class="inline">termux-setup-storage</code>، الملفات اللي في التحميلات هتلاقيها في <code class="inline">~/storage/downloads</code>، وتنقلها بـ<code class="inline">cp</code>.</p>
 
   </article>
   <div class="note no-print" style="max-width:820px;margin-bottom:40px">

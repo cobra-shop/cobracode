@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أوامر nmap اللي بتستخدمها فعلًا | مختبر كوبرا</title>
-<meta name="description" content="من اكتشاف الأجهزة على شبكتك لحد قراءة النتيجة وحفظ التقرير. اقراه هنا أو احفظه PDF.">
+<title>أوامر nmap: شرح كامل وشيت أوامر جاهز | مختبر كوبرا</title>
+<meta name="description" content="شرح nmap من الصفر: الأوامر اللي بتستخدمها فعلًا، إزاي تقرا النتيجة، وسكربتات NSE، في شيت جاهز تحفظه PDF.">
 <link rel="canonical" href="https://cobracode.dev/sheet-nmap.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="مختبر كوبرا">
-<meta property="og:title" content="أوامر nmap اللي بتستخدمها فعلًا | مختبر كوبرا">
-<meta property="og:description" content="من اكتشاف الأجهزة على شبكتك لحد قراءة النتيجة وحفظ التقرير. اقراه هنا أو احفظه PDF.">
+<meta property="og:title" content="أوامر nmap: شرح كامل وشيت أوامر جاهز | مختبر كوبرا">
+<meta property="og:description" content="شرح nmap من الصفر: الأوامر اللي بتستخدمها فعلًا، إزاي تقرا النتيجة، وسكربتات NSE، في شيت جاهز تحفظه PDF.">
 <meta property="og:url" content="https://cobracode.dev/sheet-nmap.html">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#05070a">
@@ -65,8 +65,8 @@
 <div class="wrap">
   <div class="article-head">
     <span class="kicker">// مرجع nmap السريع</span>
-    <h1>أوامر nmap اللي بتستخدمها فعلًا</h1>
-    <p style="color:var(--muted)">من اكتشاف الأجهزة على شبكتك لحد قراءة النتيجة وحفظ التقرير. اقراه هنا أو احفظه PDF.</p>
+    <h1>أوامر nmap: الشرح الكامل وشيت الأوامر</h1>
+    <p style="color:var(--muted)">شرح nmap من الصفر، الأوامر اللي بتستخدمها فعلًا، وإزاي تقرا النتيجة. اقراه هنا أو احفظه PDF.</p>
   </div>
   <div class="sheet-actions no-print" style="margin:18px 0 8px">
   <button class="btn" type="button" onclick="window.print()">احفظها PDF 🖨</button>
@@ -75,6 +75,27 @@
   <article class="article sheet" style="max-width:900px">
 
 <div class="warn"><b>النطاق أولًا:</b> nmap بيبعت حزم لجهاز. شغّله على شبكتك انت أو على نطاق مكتوب فيه إذن. فحص شبكة الجيران أو سيرفر مش بتاعك جريمة حتى لو «مجرد تجربة».</div>
+
+<h2>nmap إيه هو؟ (شرح سريع)</h2>
+<p>nmap أداة مفتوحة المصدر بتعرف منها إيه الأجهزة الموجودة على شبكة، وإيه البورتات المفتوحة على كل جهاز، وإيه الخدمة وإصدارها اللي شغالة على كل بورت. بتشتغل على لينكس وماك وويندوز، وفي تيرمكس على الموبايل كمان.</p>
+<p>استخدامها الحقيقي مش «اختراق»، هي أداة تشخيص: تعرف بيها إيه الخدمات المكشوفة على سيرفرك وتقفل اللي مش محتاجه، وتكتشف جهاز غريب على شبكة البيت.</p>
+<h3>تثبيت nmap</h3>
+<pre><code># دبيان / أوبونتو / كالي
+sudo apt install nmap
+
+# فيدورا
+sudo dnf install nmap
+
+# تيرمكس على أندرويد
+pkg install nmap</code></pre>
+<h3>أول فحص: إزاي تقراه</h3>
+<pre><code>nmap 192.168.1.1</code></pre>
+<p>هتلاقي قدامك جدول فيه رقم البورت وحالته والخدمة اللي عليه، زي:</p>
+<pre><code>PORT     STATE    SERVICE
+22/tcp   open     ssh
+80/tcp   open     http
+443/tcp  filtered https</code></pre>
+<p><b>open</b> يعني خدمة شغالة ومستقبلة اتصالات، و<b>closed</b> يعني الجهاز رد وقال البورت مقفول، و<b>filtered</b> يعني في جدار ناري بيمنع الرد. الجدول الكامل للأوامر تحت.</p>
 
 <h2>١. أوامر الاكتشاف الأساسية</h2>
 <table>
@@ -125,6 +146,16 @@
 </table>
 
 <div class="note"><b>الاستخدام الدفاعي:</b> شغّل <code>nmap -sn</code> على شبكتك المنزلية كل فترة، وشوف لو في جهاز مش عارفه. وكاميرا IP أو راوتر بكلمة سر افتراضية بيتحول لثغرة في بيتك.</div>
+
+<h2>أسئلة شائعة عن nmap</h2>
+<h3>هل nmap بيشتغل على ويندوز؟</h3>
+<p>أيوه، فيه نسخة رسمية للويندوز من موقع nmap.org، بس بعض أنواع الفحص المتقدمة بتشتغل أحسن على لينكس.</p>
+<h3>ليه الفحص بطيء جدًا؟</h3>
+<p>لأنك غالبًا بتفحص كل البورتات. استخدم <code class="inline">--top-ports 100</code> أو <code class="inline">-T4</code>، وقلل عدد الأجهزة في النطاق.</p>
+<h3>هل nmap لوحده بيعمل اختراق؟</h3>
+<p>لأ. nmap بيفحص ويعرض معلومات بس، مش بينفّذ استغلال. الخطوة اللي بعدها (الاستغلال) هي اللي بتخضع للتصريح والقانون.</p>
+<h3>إيه الفرق بين nmap وnetcat؟</h3>
+<p>nmap بيفحص نطاق أجهزة وبورتات ويعرض تقرير، وnetcat بيفتح اتصال واحد بأداة صغيرة بتكلمه بيها. الاتنين في <a href="adawat-termux.html">أدوات تيرمكس للاختراق</a>.</p>
 
   </article>
   <div class="note no-print" style="max-width:820px;margin-bottom:40px">
