@@ -3,182 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>المقالات — مختبر كوبرا</title>
-<meta name="description" content="مقالات عربية مجانية عن الأمن السيبراني وتيرمكس وأساسيات لينكس والشبكات.">
+<title>المقالات — حاسبات نهاية الخدمة والرواتب</title>
+<meta name="description" content="مقالات عربية تشرح نظام العمل السعودي ومكافأة نهاية الخدمة والاستقالة والمستحقات والرواتب بأسلوب مبسط مع أمثلة رقمية.">
 <link rel="canonical" href="https://cobracode.dev/articles.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="مختبر كوبرا">
-<meta property="og:title" content="المقالات — مختبر كوبرا">
-<meta property="og:description" content="مقالات عربية مجانية عن الأمن السيبراني وتيرمكس وأساسيات لينكس والشبكات.">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="المقالات — حاسبات نهاية الخدمة والرواتب">
+<meta property="og:description" content="مقالات عربية تشرح نظام العمل السعودي ومكافأة نهاية الخدمة والاستقالة والمستحقات والرواتب بأسلوب مبسط مع أمثلة رقمية.">
 <meta property="og:url" content="https://cobracode.dev/articles.html">
-<meta property="og:locale" content="ar_EG">
-<meta name="theme-color" content="#05070a">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("cobra-theme")==="light"){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
-<link rel="stylesheet" href="style.css">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="المقالات — حاسبات نهاية الخدمة والرواتب">
+<meta name="twitter:description" content="مقالات عربية تشرح نظام العمل السعودي ومكافأة نهاية الخدمة والاستقالة والمستحقات والرواتب بأسلوب مبسط مع أمثلة رقمية.">
+<meta name="theme-color" content="#0a6b5c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=1">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://cobracode.dev/"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://cobracode.dev/articles.html"}]}</script>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="index.html">
-      <span class="mark">🐍</span>
-      <span>مختبر كوبرا<small>COBRA LAB</small></span>
-    </a>
-    <nav aria-label="القائمة الرئيسية"><ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="articles.html" class="active">المقالات</a></li><li><a href="free.html">موارد مجانية</a></li><li><a href="lab.html">المختبر</a></li><li><a href="about.html">عن المختبر</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="الوضع الليلي / النهاري">
-        <span class="ic-sun" aria-hidden="true">☀</span><span class="ic-moon" aria-hidden="true">☾</span>
-      </button>
-      <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
-    </div>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="site-head">
+  <div class="container head-in">
+    <a class="logo" href="/"><span class="mark">ح</span><span>حاسبات<small>حاسبات نهاية الخدمة والرواتب</small></span></a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي"><a href="/index.html">الرئيسية</a><a href="/articles.html" aria-current="page">المقالات</a><a href="/about.html">عن الموقع</a><a href="/contact.html">اتصل بنا</a></nav>
   </div>
 </header>
-<main>
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">// ARTICLES</span>
-      <h1>المقالات</h1>
-      <p>كل المقالات هنا مجانية وكاملة. ابدأ بأي واحد، والأفضل تمشي بالترتيب لو لسه في أول الطريق.</p>
-    </div>
-    <div class="grid grid-3"><article class="card post-card">
-  <div class="meta"><span>تيرمكس</span><span>·</span><span>12 دقيقة قراءة</span></div>
-  <h3><a href="adawat-termux.html">أدوات تيرمكس للاختراق: ١٢ أداة بتشتغل فعلًا</a></h3>
-  <p>الأدوات اللي بتشتغل على أندرويد من غير روت، بأمر التثبيت ومثال، وإمتى تحتاج تشغّلها جوه بيئة لينكس.</p>
-  <a class="more" href="adawat-termux.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>تيرمكس</span><span>·</span><span>11 دقيقة قراءة</span></div>
-  <h3><a href="kali-termux.html">تثبيت كالي لينكس على تيرمكس (بدون روت)</a></h3>
-  <p>طريقتين رسميتين لتشغيل كالي كامل على الموبايل، مع الواجهة الرسومية وإيه اللي مش هيشتغل.</p>
-  <a class="more" href="kali-termux.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>أساسيات</span><span>·</span><span>13 دقيقة قراءة</span></div>
-  <h3><a href="linux-commands.html">أوامر لينكس للمبتدئين: ٤٠ أمر بالشرح والمثال</a></h3>
-  <p>من التنقل والملفات للصلاحيات والشبكة والعمليات، كل أمر بمثال وشرح قصير تستخدمه بيه فعلًا.</p>
-  <a class="more" href="linux-commands.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>أساسيات</span><span>·</span><span>8 دقايق قراءة</span></div>
-  <h3><a href="what-is-cybersecurity.html">ما هو الأمن السيبراني؟ شرح من الصفر</a></h3>
-  <p>تعريف واضح، الفرق بينه وبين اختبار الاختراق، مكوناته الأربعة، فرق العمل، والتخصصات والوظائف في المجال.</p>
-  <a class="more" href="what-is-cybersecurity.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>بداية الطريق</span><span>·</span><span>9 دقايق قراءة</span></div>
-  <h3><a href="start-without-cert.html">إزاي تبدأ في الأمن السيبراني من غير شهادة</a></h3>
-  <p>الطريق العملي من الصفر: الأساسيات الأربعة، خطة 90 يوم، مصادر مجانية، وإزاي تبني بورتفوليو يثبت إنك بتعرف.</p>
-  <a class="more" href="start-without-cert.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>شهادات</span><span>·</span><span>9 دقايق قراءة</span></div>
-  <h3><a href="best-certifications.html">أفضل شهادات الأمن السيبراني — وإزاي تختار</a></h3>
-  <p>شهادات المبتدئين والمتوسطة والمتقدمة، مين محتاج إيه، وإزاي متصرفش فلوس على شهادة مش في وقتها.</p>
-  <a class="more" href="best-certifications.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>تيرمكس</span><span>·</span><span>8 دقايق قراءة</span></div>
-  <h3><a href="termux-setup.html">إزاي تثبت Termux وتجهزه من الصفر</a></h3>
-  <p>من تحميل النسخة الصح لآخر إعداد: الحزم الأساسية، الوصول للملفات، SSH، وسيرفر محلي على الموبايل.</p>
-  <a class="more" href="termux-setup.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>تيرمكس</span><span>·</span><span>7 دقايق قراءة</span></div>
-  <h3><a href="termux-20-commands.html">٢٠ أمر في Termux لازم تعرفهم</a></h3>
-  <p>الأوامر اللي بتستخدمها كل يوم: الحزم، الملفات، الشبكة، العمليات، والتنزيل — كل أمر بمثال وشرح قصير.</p>
-  <a class="more" href="termux-20-commands.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>شغل وسوق</span><span>·</span><span>11 دقايق قراءة</span></div>
-  <h3><a href="jobs-salaries.html">وظائف الأمن السيبراني ورواتبها: الصورة الواقعية</a></h3>
-  <p>إيه الوظائف الموجودة فعلًا في المجال، كل واحدة بتعمل إيه، الرواتب بتتحرك إزاي، وإيه اللي بيفرق في دخلك.</p>
-  <a class="more" href="jobs-salaries.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>بداية الطريق</span><span>·</span><span>10 دقايق قراءة</span></div>
-  <h3><a href="specializations-universities.html">التخصصات والجامعات: إزاي تختار طريقك في الأمن السيبراني</a></h3>
-  <p>الفرق بين المسار الأكاديمي والمسار المهني، الكليات اللي ليها علاقة، وإزاي تطلع من الجامعة بمهارة مش بشهادة بس.</p>
-  <a class="more" href="specializations-universities.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>أدوات</span><span>·</span><span>12 دقايق قراءة</span></div>
-  <h3><a href="tools-to-know.html">أدوات لازم تعرفها في الأمن السيبراني</a></h3>
-  <p>الأدوات اللي بتشتغل بيها فعلًا، كل واحدة بتعمل إيه وإمتى تستخدمها، وإزاي تتعلمها في معمل تملكه.</p>
-  <a class="more" href="tools-to-know.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>حماية</span><span>·</span><span>11 دقايق قراءة</span></div>
-  <h3><a href="my-account-hacked.html">تم اختراق حسابي، أعمل إيه؟ خطة إنقاذ بالترتيب</a></h3>
-  <p>خطوات مرتبة من أول دقيقة بعد ما تكتشف إن حسابك اتاخد: تستعيده، تقفل الطريق، وتعرف إزاي دخلوا.</p>
-  <a class="more" href="my-account-hacked.html">اقرا المقال ←</a>
-</article><article class="card post-card">
-  <div class="meta"><span>حماية</span><span>·</span><span>10 دقايق قراءة</span></div>
-  <h3><a href="wifi-protection.html">حماية الواي فاي: 12 خطوة تخلي شبكتك صعبة</a></h3>
-  <p>إعدادات الراوتر اللي 90% من الناس مش بتفتحها، وإزاي تقفل الطريق على أي حد على نفس الشبكة.</p>
-  <a class="more" href="wifi-protection.html">اقرا المقال ←</a>
-</article></div>
-  </div>
-</section>
+
+<div class="container crumbs"><a href="/">الرئيسية</a> › <span>المقالات</span></div>
+<main id="main">
+<div class="page-head"><div class="container">
+  <h1>المقالات</h1>
+  <p>شرح مبسط لنصوص نظام العمل السعودي والأنظمة الخليجية: كيف تُحسب المكافأة، ومتى تسقط، وما الفرق بين الاستقالة والإنهاء، وكيف تُصفّى المستحقات.</p>
+</div></div>
+<div class="container">
+  <div class="grid"><div class="card"><h3><a href="/art84-85.html">طريقة حساب مكافأة نهاية الخدمة حسب المادتين 84 و85</a></h3><p>معادلة المكافأة تبدو بسيطة، لكن التفاصيل هي التي تحدد إن كنت ستستلم عشرين ألفًا أو خمسين. هذا شرح كامل للنص وكيف يُطبّق.</p></div><div class="card"><h3><a href="/resignation-vs-termination.html">الاستقالة مقابل الإنهاء: من يستحق ماذا؟</a></h3><p>نفس المدة ونفس الراتب، لكن الفرق بين الاستقالة والإنهاء قد يصل إلى نصف المكافأة. هذا ما يحدده النظام في كل حالة.</p></div><div class="card"><h3><a href="/allowances-in-eos.html">هل تدخل البدلات في حساب مكافأة نهاية الخدمة؟</a></h3><p>الفرق بين احتساب البدلات وعدم احتسابها قد يصل إلى عشرات الآلاف. إليك ما يقوله النظام وما يعتمده الواقع العملي.</p></div><div class="card"><h3><a href="/when-dues-paid.html">متى تُصرف مستحقات نهاية الخدمة؟</a></h3><p>النظام حدد مددًا واضحة لتصفية الحقوق، لكن كثيرين ينتظرون شهورًا. اعرف المدة والخطوات إذا تأخر الدفع.</p></div><div class="card"><h3><a href="/art80-unlawful.html">المادة 80 والفصل التعسفي</a></h3><p>المادة 80 هي المادة التي يستند إليها أصحاب العمل لحرمان العامل من المكافأة. لكن شروطها أضيق مما يُتصور.</p></div><div class="card"><h3><a href="/fixed-vs-open-contract.html">عقد محدد المدة مقابل عقد غير محدد المدة</a></h3><p>نوع العقد لا يغيّر مكافأة نهاية الخدمة، لكنه يغيّر طريقة الإنهاء، ومقدار التعويض، وما يحدث عند انتهاء المدة.</p></div><div class="card"><h3><a href="/women-eos.html">نهاية الخدمة للمرأة</a></h3><p>للمرأة العاملة حقوق إضافية عند نهاية الخدمة، وأهمها استثناء يجعل مكافأتها كاملة حتى لو استقالت في حالات محددة.</p></div><div class="card"><h3><a href="/complaint-labor-office.html">كيف تقدّم شكوى مكتب العمل؟</a></h3><p>الشكوى ليست الخطوة الأولى ولا الأصعب. هذا ترتيب الخطوات والمستندات التي تجعل مطالبتك قابلة للتنفيذ.</p></div><div class="card"><h3><a href="/gosi-vs-qiwa.html">حاسبة قوى الرسمية مقابل الحاسبات المستقلة</a></h3><p>كلتاهما تحسب بالمعادلة نفسها، لكن المدخلات تختلف. معرفة الفرق تجعل رقمك قابلًا للدفاع عنه.</p></div><div class="card"><h3><a href="/labor-law-2026.html">تحديثات نظام العمل 2026: ما تغيّر وما بقي</a></h3><p>الأنظمة تتغير، لكن معادلة المكافأة لم تتغير. هذا ما يجب أن تعرفه قبل أن تحسب مستحقاتك في 2026.</p></div></div>
+<div class="disclaimer"><strong>تنبيه مهم:</strong> النتائج التي تعرضها هذه الحاسبة تقديرية وتعتمد على البيانات التي تدخلها،
+ولا تُعد قرارًا نظاميًا ولا استشارة قانونية. المرجع الرسمي في السعودية هو وزارة الموارد البشرية والتنمية الاجتماعية ومنصة قوى،
+وفي بقية الدول الجهة العمالية المختصة. راجع مستحقاتك الفعلية مع صاحب العمل أو الجهة الرسمية قبل الاعتماد عليها.</div>
+</div>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-warn"><b>تنبيه:</b> كل المحتوى هنا للتعلم والدفاع فقط. أي استخدام للأدوات على أنظمة أو حسابات مش بتاعتك من غير إذن مكتوب مخالف للقانون.</div>
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="index.html"><span class="mark">🐍</span><span>مختبر كوبرا<small>COBRA LAB</small></span></a>
-        <p>منصة عربية لتعلم الأمن السيبراني خطوة بخطوة: أساسيات، تطبيق عملي، ومحتوى بيتكتب من التجربة.</p>
-      </div>
+<footer class="site-foot">
+  <div class="container">
+    <div class="cols">
       <div>
-        <h4>الموقع</h4>
-        <ul>
-          <li><a href="articles.html">المقالات</a></li>
-          <li><a href="free.html">موارد مجانية</a></li>
-          <li><a href="lab.html">المختبر</a></li>
-          <li><a href="about.html">عن المختبر</a></li>
-          <li><a href="terms.html">الشروط</a></li>
-          <li><a href="privacy.html">سياسة الخصوصية</a></li>
-        </ul>
+        <h4>حاسبات</h4>
+        <p>حاسبات عربية مجانية لحساب نهاية الخدمة والرواتب والمستحقات في السعودية ودول الخليج ومصر، مبنية على نصوص الأنظمة الرسمية.</p>
       </div>
-      <div>
-        <h4>تابعنا</h4>
-        <ul><li><a href="https://t.me/cobra54" target="_blank" rel="noopener">تيليجرام</a></li><li><a href="https://wa.me/201012633235" target="_blank" rel="noopener">واتساب</a></li><li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">قناة كوبرا اليوتيوبر</a></li></ul>
-      </div>
+      <div><h4>حاسبات شائعة</h4><ul><li><a href="/saudi-eos.html">حاسبة نهاية الخدمة السعودية</a></li><li><a href="/final-settlement.html">حاسبة المخالصة النهائية</a></li><li><a href="/uae.html">حاسبة مكافأة نهاية الخدمة في الإمارات</a></li><li><a href="/kuwait.html">حاسبة نهاية الخدمة في الكويت</a></li><li><a href="/salary-net.html">حاسبة الراتب وصافي الراتب</a></li><li><a href="/annual-leave.html">حاسبة الإجازة السنوية</a></li></ul></div>
+      <div><h4>مقالات</h4><ul><li><a href="/art84-85.html">طريقة حساب مكافأة نهاية الخدمة حسب المادتين 84 و85</a></li><li><a href="/resignation-vs-termination.html">الاستقالة مقابل الإنهاء: من يستحق ماذا؟</a></li><li><a href="/allowances-in-eos.html">هل تدخل البدلات في حساب مكافأة نهاية الخدمة؟</a></li><li><a href="/when-dues-paid.html">متى تُصرف مستحقات نهاية الخدمة؟</a></li><li><a href="/art80-unlawful.html">المادة 80 والفصل التعسفي</a></li></ul></div>
+      <div><h4>الموقع</h4><ul>
+        <li><a href="/about.html">عن الموقع</a></li>
+        <li><a href="/contact.html">اتصل بنا</a></li>
+        <li><a href="/privacy.html">سياسة الخصوصية</a></li>
+        <li><a href="/terms.html">الشروط والأحكام</a></li>
+        <li><a href="/articles.html">كل المقالات</a></li>
+      </ul></div>
     </div>
-    <div class="foot-grid" style="margin-top:34px">
-      <div>
-        <h4>ابدأ من هنا</h4>
-        <ul>
-          <li><a href="what-is-cybersecurity.html">ما هو الأمن السيبراني؟</a></li>
-          <li><a href="start-without-cert.html">تعلّم الأمن السيبراني من الصفر</a></li>
-          <li><a href="best-certifications.html">أفضل شهادات الأمن السيبراني</a></li>
-          <li><a href="specializations-universities.html">التخصصات والجامعات</a></li>
-          <li><a href="jobs-salaries.html">وظائف الأمن السيبراني ورواتبها</a></li>
-          <li><a href="tools-to-know.html">أدوات لازم تعرفها</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>تيرمكس ولينكس</h4>
-        <ul>
-          <li><a href="termux-setup.html">تثبيت Termux وتجهيزه</a></li>
-          <li><a href="termux-20-commands.html">٢٠ أمر في Termux</a></li>
-          <li><a href="sheet-termux.html">أوامر تيرمكس (شيت)</a></li>
-          <li><a href="adawat-termux.html">أدوات تيرمكس للاختراق</a></li>
-          <li><a href="kali-termux.html">تثبيت كالي لينكس على تيرمكس</a></li>
-          <li><a href="linux-commands.html">أوامر لينكس للمبتدئين</a></li>
-          <li><a href="sheet-nmap.html">أوامر nmap (شيت)</a></li>
-          <li><a href="sheet-python.html">أساسيات بايثون (شيت)</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>حماية ووعي</h4>
-        <ul>
-          <li><a href="my-account-hacked.html">تم اختراق حسابي، أعمل إيه؟</a></li>
-          <li><a href="wifi-protection.html">حماية الواي فاي</a></li>
-          <li><a href="articles.html">كل المقالات</a></li>
-          <li><a href="free.html">الموارد المجانية</a></li>
-          <li><a href="contact.html">تواصل</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span data-year>2026</span> مختبر كوبرا — cobracode.dev</span>
-      <span>learn // practice // defend</span>
+    <div class="bottom">
+      <span>© 2026 حاسبات — جميع الحقوق محفوظة.</span>
+      <span>النتائج تقديرية ولا تُعد استشارة قانونية.</span>
     </div>
   </div>
 </footer>
-<script src="main.js" defer></script>
 </body>
 </html>
+

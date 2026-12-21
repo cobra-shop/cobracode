@@ -3,135 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عن المختبر — مختبر كوبرا</title>
-<meta name="description" content="مين وراء مختبر كوبرا، وإزاي بنكتب المحتوى، وإيه حدود المسؤولية.">
+<title>عن موقع حاسبات — من يديره والمنهجية والمصادر</title>
+<meta name="description" content="من يدير موقع حاسبات، وكيف تُبنى كل حاسبة وتراجع، وما هي المصادر الرسمية المعتمدة، وما لا يقدمه الموقع من استشارات فردية.">
 <link rel="canonical" href="https://cobracode.dev/about.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="مختبر كوبرا">
-<meta property="og:title" content="عن المختبر — مختبر كوبرا">
-<meta property="og:description" content="مين وراء مختبر كوبرا، وإزاي بنكتب المحتوى، وإيه حدود المسؤولية.">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="عن موقع حاسبات — من يديره والمنهجية والمصادر">
+<meta property="og:description" content="من يدير موقع حاسبات، وكيف تُبنى كل حاسبة وتراجع، وما هي المصادر الرسمية المعتمدة، وما لا يقدمه الموقع من استشارات فردية.">
 <meta property="og:url" content="https://cobracode.dev/about.html">
-<meta property="og:locale" content="ar_EG">
-<meta name="theme-color" content="#05070a">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("cobra-theme")==="light"){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
-<link rel="stylesheet" href="style.css">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="عن موقع حاسبات — من يديره والمنهجية والمصادر">
+<meta name="twitter:description" content="من يدير موقع حاسبات، وكيف تُبنى كل حاسبة وتراجع، وما هي المصادر الرسمية المعتمدة، وما لا يقدمه الموقع من استشارات فردية.">
+<meta name="theme-color" content="#0a6b5c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=1">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://cobracode.dev/"}, {"@type": "ListItem", "position": 2, "name": "عن الموقع", "item": "https://cobracode.dev/about.html"}]}</script>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="index.html">
-      <span class="mark">🐍</span>
-      <span>مختبر كوبرا<small>COBRA LAB</small></span>
-    </a>
-    <nav aria-label="القائمة الرئيسية"><ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="articles.html">المقالات</a></li><li><a href="free.html">موارد مجانية</a></li><li><a href="lab.html">المختبر</a></li><li><a href="about.html" class="active">عن المختبر</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="الوضع الليلي / النهاري">
-        <span class="ic-sun" aria-hidden="true">☀</span><span class="ic-moon" aria-hidden="true">☾</span>
-      </button>
-      <button class="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
-    </div>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="site-head">
+  <div class="container head-in">
+    <a class="logo" href="/"><span class="mark">ح</span><span>حاسبات<small>حاسبات نهاية الخدمة والرواتب</small></span></a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي"><a href="/index.html">الرئيسية</a><a href="/articles.html">المقالات</a><a href="/about.html">عن الموقع</a><a href="/contact.html">اتصل بنا</a></nav>
   </div>
 </header>
-<main>
-<div class="wrap">
-  <div class="article-head">
-    <span class="kicker">// ABOUT</span>
-    <h1>عن المختبر</h1>
-  </div>
-  <article class="article">
-    <p>مختبر كوبرا منصة عربية هدفها إن الناس تفهم الأمن السيبراني بجد، مش تحفظ أسماء أدوات وخلاص. المحتوى هنا بيتكتب من التجربة: حاجات اشتغلت، وحاجات فشلت، وطريقة تفكير بتتظبط مع الوقت.</p>
 
-    <h2>ليه الموقع ده موجود</h2>
-    <p>المحتوى العربي في المجال ده فيه فجوتين: يا إما شرح سطحي بينسخ أوامر من غير فهم، يا إما محتوى بيعلم الناس يخترقوا حسابات بعض. الاتنين مش مفيدين. الموقع ده بيحاول يمشي في النص: أساسيات واضحة، وتطبيق عملي على بيئة تخصك انت.</p>
+<div class="container crumbs"><a href="/">الرئيسية</a> › <span>عن الموقع</span></div>
+<main id="main">
+<div class="page-head"><div class="container">
+  <h1>عن الموقع</h1>
+  <p>موقع عربي مستقل يقدّم حاسبات مجانية للمستحقات العمالية والرواتب، بمعادلات موثقة من نصوص الأنظمة.</p>
+</div></div>
+<div class="container">
+  <article class="prose">
+<h2>من يدير الموقع؟</h2>
+<p>«حاسبات» موقع مستقل يديره مطوّر ويب مصري بمفرده: يبني الصفحات، ويكتب الشرح، ويراجع الأرقام، ويتابع الرسائل. لا تقف خلف الموقع شركة ولا مؤسسة ولا فريق تحرير، ولا يمثل الموقع أي وزارة أو هيئة حكومية في السعودية أو الخليج أو مصر، ولا يبيع خدمة قانونية ولا يتقاضى أتعابًا عن استشارة.</p>
+<p>يمكنك التواصل مع من يدير الموقع مباشرة من صفحة <a href="/contact.html">اتصل بنا</a>، عبر تيليجرام أو واتساب.</p>
 
-    <h2>إزاي بنشتغل</h2>
-    <ul>
-      <li><b>المقالات مجانية وكاملة.</b> مفيش مقال نصه مخفي ورا تسجيل.</li>
-      <li><b>التطبيق على أجهزتك.</b> كل تمرين بيتعمل على جهاز تملكه أو على معمل مخصص للتدريب.</li>
-      <li><b>مفيش وعود فاضية.</b> مفيش «هتبقى خبير في أسبوع»، ولا وعود بوظيفة أو فلوس.</li>
-      <li><b>الأخلاق أولًا.</b> أي محتوى بيشجع على الوصول لأنظمة مش بتاعتك مش مكانه هنا.</li>
-    </ul>
+<h2>لماذا بدأ الموقع</h2>
+<p>معظم الموظفين يعرفون أن لهم مكافأة نهاية خدمة، لكن قليلين يعرفون كيف تُحسب. النتيجة أن الرقم الذي يُعرض على الموظف عند تركه العمل قد يكون أقل من مستحقه، ويقبل به لأنه لا يملك رقمًا آخر يقارن به. الحاسبات هنا وُضعت لسد هذه الفجوة: معادلة واضحة، ومثال محسوب، وشرح لمتى يرتفع الرقم ومتى ينخفض.</p>
 
-    <h2>مين اللي بيكتب</h2>
-    <p>المحتوى بيتبني بواسطة فريق قناة <b>Cobra code</b>، وهي قناة بتشرح تكنولوجيا وأمن سيبراني بالإنجليزي، ومعاها محتوى عربي على قناة كوبرا اليوتيوبر. لو حابب تشوف الشغل، كل القنوات موجودة في صفحة <a href="contact.html">تواصل</a>.</p>
+<h2>ما الذي نقدمه؟</h2>
+<p>حاسبات تعمل داخل متصفحك دون تسجيل ودون إرسال بياناتك إلى أي جهة. تغطي المستحقات عند انتهاء علاقة العمل، والرواتب والبدلات، والتأمينات والتقاعد، وبعض أدوات أصحاب العمل مثل حساب نسبة التوطين. إلى جانب كل حاسبة يوجد شرح مكتوب: النص النظامي الذي بُنيت عليه المعادلة، ومثال رقمي كامل، وأسئلة شائعة، وروابط للمصادر الرسمية.</p>
 
-    <h2>حدود المسؤولية</h2>
-    <p>كل اللي هنا تعليمي. المسؤولية الكاملة على اللي بيستخدم الأدوات: أي استخدام على نظام أو حساب مش بتاعك من غير إذن مكتوب من صاحبه مخالف للقانون، ومش مسؤوليتنا ومش بنشجعه.</p>
+<h2>كيف نبني كل حاسبة</h2>
+<ol>
+  <li><strong>نبدأ من النص:</strong> نقرأ المادة النظامية المنشورة في مصدرها الرسمي، ونحدد ما تخاطبه من حالات.</li>
+  <li><strong>نكتب المعادلة:</strong> نحول النص إلى خطوات حسابية قابلة للتنفيذ، ونفصل ما هو نص ملزم عما هو عرف سائد في السوق.</li>
+  <li><strong>نضع مثالًا رقميًا:</strong> نحسب المثال يدويًا قبل إدخاله، حتى يُقارن الزائر بين الحاسبة والورقة.</li>
+  <li><strong>نحدد الحدود:</strong> نشرح الحالات التي تخرج عن المعادلة، مثل العقد الذي يستثني بعض البدلات أو المدة التي لا تُحتسب.</li>
+  <li><strong>نراجع ونحدّث:</strong> نعيد قراءة النصوص عند صدور تعديلات، ونذكر تاريخ آخر تحديث أسفل كل صفحة.</li>
+</ol>
 
-    <div class="note"><b>عندك سؤال أو ملاحظة؟</b> صفحة <a href="contact.html">تواصل</a> فيها كل القنوات، وأسرع رد عادةً بيكون على تيليجرام.</div>
-  </article>
+<h2>المنهجية</h2>
+<p>نبدأ من النص: كل معادلة مرتبطة بمادة نظامية محددة، مثل المادتين 84 و85 من نظام العمل السعودي أو المادة 51 من قانون العمل الكويتي.</p>
+<p>نفصل بين النظام والعرف: ما هو نص ملزم (مثل 21 يوم إجازة) يظهر كنص، وما هو عرف سائد (مثل نسبة بدل السكن 25%) يظهر كعرف قابل للتغيير بالعقد.</p>
+<p>نذكر الحدود: كل صفحة تحتوي تنبيهًا بأن النتيجة تقديرية، وأن المرجع الرسمي هو الجهة الحكومية المختصة.</p>
+<p>نحدّث الصفحات: نراجع النصوص عند صدور تعديلات، ونذكر تاريخ آخر تحديث في كل صفحة.</p>
+
+<h2>سياسة التصحيح</h2>
+<p>إذا أرسلت لنا خطأً في معادلة أو في رقم مثال، نعيد قراءة النص النظامي ومراجعة الحساب. إذا ثبت الخطأ نصحح الصفحة ونحدّث تاريخها، ونذكر في الرد ما تغيّر. وإذا كان الرقم الذي وصلت إليه صحيحًا لكن الشرح ناقص، نضيف الشرح بدلًا من تغيير المعادلة. لا نحذف بلاغًا دون رد.</p>
+
+<h2>كيف نختار الحاسبات التي نضيفها</h2>
+<p>نضيف الحاسبة عندما نجد سؤالًا يتكرر من الزوار، أو حالة يحسبها الناس بأنفسهم فيخطئون فيها، أو تعديلًا نظاميًا يغيّر رقمًا كان ثابتًا. لا نضيف صفحة لمجرد زيادة عدد الصفحات: كل حاسبة يجب أن يكون لها نص نظامي واضح ومعادلة قابلة للشرح.</p>
+
+<h2>أسئلة عن الموقع</h2>
+<h3>هل النتيجة ملزمة؟</h3>
+<p>لا. النتيجة تقديرية وتنفذ معادلة معلنة على أرقامك. المرجع الرسمي هو الجهة الحكومية المختصة أو المحكمة.</p>
+<h3>هل الموقع مجاني؟</h3>
+<p>نعم، كل الحاسبات والمقالات مجانية ولا تحتاج تسجيلًا. قد تُعرض إعلانات لتغطية تكلفة التشغيل.</p>
+<h3>هل تُحفظ أرقامي؟</h3>
+<p>لا. الحساب يجري داخل متصفحك، ولا تُرسل الأرقام إلى أي خادم. التفاصيل في <a href="/privacy.html">سياسة الخصوصية</a>.</p>
+<h3>من يكتب المحتوى؟</h3>
+<p>شخص واحد يدير الموقع، يقرأ النصوص النظامية من مصادرها الرسمية ويكتب الشرح بنفسه، ثم يراجع الحساب بمثال يدوي قبل النشر.</p>
+
+<h2>ما نتطلع إليه</h2>
+<p>نريد أن تغطي الحاسبات بقية دول الخليج والأردن والمغرب، وأن تُضاف حاسبات للمستحقات التي ينساها الناس عند ترك العمل، مثل بدل الإجازة غير المستخدمة وتعويض الإشعار. كل إضافة تحتاج مراجعة نص أولًا، لذلك تأتي واحدة بعد أخرى.</p>
+
+<h2>المصادر</h2>
+<p>نعتمد على النصوص المنشورة في منصات رسمية: هيئة الخبراء بمجلس الوزراء ووزارة الموارد البشرية والتنمية الاجتماعية ومنصة قوى والمؤسسة العامة للتأمينات الاجتماعية في السعودية، ووزارات العمل والجريدة الرسمية في دول الخليج ومصر.</p>
+
+<h2>التمويل والإعلانات</h2>
+<p>الموقع مجاني بالكامل. قد تُعرض إعلانات لتغطية تكلفة الاستضافة والتطوير، والإعلانات لا تؤثر على المحتوى ولا على ترتيب الصفحات. لا نبيع بيانات الزوار، ولا نقبل محتوى مدفوعًا يغيّر نتيجة حساب. تفاصيل ما يُجمع من الزوار موجودة في <a href="/privacy.html">سياسة الخصوصية</a>.</p>
+
+<h2>ما لا نقدمه</h2>
+<p>الموقع ليس مكتب محاماة ولا يقدم استشارة قانونية لحالة فردية، ولا يمثل أي جهة حكومية. إذا كان نزاعك معقدًا أو مبلغه كبير، فاستشر محاميًا مرخصًا أو تواصل مع الجهة العمالية المختصة.</p>
+
+<h2>الاستخدام</h2>
+<p>الحاسبات مجانية للاستخدام الشخصي والمهني، ويمكنك مشاركة روابطها. نرجو الإشارة إلى المصدر عند نقل الشرح.</p>
+</article>
+  <p class="note-inline">آخر تحديث: 21 ديسمبر 2026</p>
 </div>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-warn"><b>تنبيه:</b> كل المحتوى هنا للتعلم والدفاع فقط. أي استخدام للأدوات على أنظمة أو حسابات مش بتاعتك من غير إذن مكتوب مخالف للقانون.</div>
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="index.html"><span class="mark">🐍</span><span>مختبر كوبرا<small>COBRA LAB</small></span></a>
-        <p>منصة عربية لتعلم الأمن السيبراني خطوة بخطوة: أساسيات، تطبيق عملي، ومحتوى بيتكتب من التجربة.</p>
-      </div>
+<footer class="site-foot">
+  <div class="container">
+    <div class="cols">
       <div>
-        <h4>الموقع</h4>
-        <ul>
-          <li><a href="articles.html">المقالات</a></li>
-          <li><a href="free.html">موارد مجانية</a></li>
-          <li><a href="lab.html">المختبر</a></li>
-          <li><a href="about.html">عن المختبر</a></li>
-          <li><a href="terms.html">الشروط</a></li>
-          <li><a href="privacy.html">سياسة الخصوصية</a></li>
-        </ul>
+        <h4>حاسبات</h4>
+        <p>حاسبات عربية مجانية لحساب نهاية الخدمة والرواتب والمستحقات في السعودية ودول الخليج ومصر، مبنية على نصوص الأنظمة الرسمية.</p>
       </div>
-      <div>
-        <h4>تابعنا</h4>
-        <ul><li><a href="https://t.me/cobra54" target="_blank" rel="noopener">تيليجرام</a></li><li><a href="https://wa.me/201012633235" target="_blank" rel="noopener">واتساب</a></li><li><a href="https://youtube.com/@cobra_youtuber" target="_blank" rel="noopener">قناة كوبرا اليوتيوبر</a></li></ul>
-      </div>
+      <div><h4>حاسبات شائعة</h4><ul><li><a href="/saudi-eos.html">حاسبة نهاية الخدمة السعودية</a></li><li><a href="/final-settlement.html">حاسبة المخالصة النهائية</a></li><li><a href="/uae.html">حاسبة مكافأة نهاية الخدمة في الإمارات</a></li><li><a href="/kuwait.html">حاسبة نهاية الخدمة في الكويت</a></li><li><a href="/salary-net.html">حاسبة الراتب وصافي الراتب</a></li><li><a href="/annual-leave.html">حاسبة الإجازة السنوية</a></li></ul></div>
+      <div><h4>مقالات</h4><ul><li><a href="/art84-85.html">طريقة حساب مكافأة نهاية الخدمة حسب المادتين 84 و85</a></li><li><a href="/resignation-vs-termination.html">الاستقالة مقابل الإنهاء: من يستحق ماذا؟</a></li><li><a href="/allowances-in-eos.html">هل تدخل البدلات في حساب مكافأة نهاية الخدمة؟</a></li><li><a href="/when-dues-paid.html">متى تُصرف مستحقات نهاية الخدمة؟</a></li><li><a href="/art80-unlawful.html">المادة 80 والفصل التعسفي</a></li></ul></div>
+      <div><h4>الموقع</h4><ul>
+        <li><a href="/about.html">عن الموقع</a></li>
+        <li><a href="/contact.html">اتصل بنا</a></li>
+        <li><a href="/privacy.html">سياسة الخصوصية</a></li>
+        <li><a href="/terms.html">الشروط والأحكام</a></li>
+        <li><a href="/articles.html">كل المقالات</a></li>
+      </ul></div>
     </div>
-    <div class="foot-grid" style="margin-top:34px">
-      <div>
-        <h4>ابدأ من هنا</h4>
-        <ul>
-          <li><a href="what-is-cybersecurity.html">ما هو الأمن السيبراني؟</a></li>
-          <li><a href="start-without-cert.html">تعلّم الأمن السيبراني من الصفر</a></li>
-          <li><a href="best-certifications.html">أفضل شهادات الأمن السيبراني</a></li>
-          <li><a href="specializations-universities.html">التخصصات والجامعات</a></li>
-          <li><a href="jobs-salaries.html">وظائف الأمن السيبراني ورواتبها</a></li>
-          <li><a href="tools-to-know.html">أدوات لازم تعرفها</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>تيرمكس ولينكس</h4>
-        <ul>
-          <li><a href="termux-setup.html">تثبيت Termux وتجهيزه</a></li>
-          <li><a href="termux-20-commands.html">٢٠ أمر في Termux</a></li>
-          <li><a href="sheet-termux.html">أوامر تيرمكس (شيت)</a></li>
-          <li><a href="adawat-termux.html">أدوات تيرمكس للاختراق</a></li>
-          <li><a href="kali-termux.html">تثبيت كالي لينكس على تيرمكس</a></li>
-          <li><a href="linux-commands.html">أوامر لينكس للمبتدئين</a></li>
-          <li><a href="sheet-nmap.html">أوامر nmap (شيت)</a></li>
-          <li><a href="sheet-python.html">أساسيات بايثون (شيت)</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>حماية ووعي</h4>
-        <ul>
-          <li><a href="my-account-hacked.html">تم اختراق حسابي، أعمل إيه؟</a></li>
-          <li><a href="wifi-protection.html">حماية الواي فاي</a></li>
-          <li><a href="articles.html">كل المقالات</a></li>
-          <li><a href="free.html">الموارد المجانية</a></li>
-          <li><a href="contact.html">تواصل</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span data-year>2026</span> مختبر كوبرا — cobracode.dev</span>
-      <span>learn // practice // defend</span>
+    <div class="bottom">
+      <span>© 2026 حاسبات — جميع الحقوق محفوظة.</span>
+      <span>النتائج تقديرية ولا تُعد استشارة قانونية.</span>
     </div>
   </div>
 </footer>
-<script src="main.js" defer></script>
 </body>
 </html>
+
