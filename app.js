@@ -660,14 +660,15 @@
     var totResign = aResign + leavePay;
     var totTerm = aTerm + leavePay;
     var totUnlawful = aUnlawful + leavePay;
+    var L1 = ' data-label="استقالة"', L2 = ' data-label="إنهاء من الشركة"', L3 = ' data-label="فصل غير مشروع"';
     var table = '<table class="cmp"><thead><tr><th>البند</th><th>لو استقلت</th><th>لو أنهت الشركة العقد</th><th>لو فُصلت بدون سبب مشروع</th></tr></thead><tbody>'
       + '<tr><td>مدة الخدمة</td><td colspan="3">' + serviceText(sv) + ' (' + fmt(sv.years, 2) + ' سنة)</td></tr>'
       + '<tr><td>المكافأة كاملة (المادة 84)</td><td colspan="3">' + money(a.full) + '</td></tr>'
-      + '<tr><td>نسبة الاستحقاق (المادة 85)</td><td>' + pct(fResign * 100, 0) + '</td><td>100%</td><td>100%</td></tr>'
-      + '<tr><td>مكافأة نهاية الخدمة</td><td>' + money(aResign) + '</td><td>' + money(aTerm) + '</td><td>' + money(aTerm) + '</td></tr>'
-      + '<tr><td>تعويض المادة 77 (تقديري)</td><td>—</td><td>—</td><td>' + money(art77) + '</td></tr>'
-      + '<tr><td>بدل الإجازات</td><td>' + money(leavePay) + '</td><td>' + money(leavePay) + '</td><td>' + money(leavePay) + '</td></tr>'
-      + '<tr class="cmp-total"><td>الإجمالي</td><td>' + money(totResign) + '</td><td>' + money(totTerm) + '</td><td>' + money(totUnlawful) + '</td></tr>'
+      + '<tr><td>نسبة الاستحقاق (المادة 85)</td><td' + L1 + '>' + pct(fResign * 100, 0) + '</td><td' + L2 + '>100%</td><td' + L3 + '>100%</td></tr>'
+      + '<tr><td>مكافأة نهاية الخدمة</td><td' + L1 + '>' + money(aResign) + '</td><td' + L2 + '>' + money(aTerm) + '</td><td' + L3 + '>' + money(aTerm) + '</td></tr>'
+      + '<tr><td>تعويض المادة 77 (تقديري)</td><td' + L1 + '>—</td><td' + L2 + '>—</td><td' + L3 + '>' + money(art77) + '</td></tr>'
+      + '<tr><td>بدل الإجازات</td><td' + L1 + '>' + money(leavePay) + '</td><td' + L2 + '>' + money(leavePay) + '</td><td' + L3 + '>' + money(leavePay) + '</td></tr>'
+      + '<tr class="cmp-total"><td>الإجمالي</td><td' + L1 + '>' + money(totResign) + '</td><td' + L2 + '>' + money(totTerm) + '</td><td' + L3 + '>' + money(totUnlawful) + '</td></tr>'
       + '</tbody></table>';
     var rows = [
       ["الفرق بين الاستقالة والإنهاء", money(totTerm - totResign), "total"],
