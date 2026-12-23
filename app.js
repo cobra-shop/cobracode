@@ -867,8 +867,12 @@
     }
   }
   function boot() {
+    var hasCalc = !!document.querySelector("form[data-calc]");
+    if (hasCalc) document.body.classList.add("has-calc");
     var style = el("style");
-    style.textContent = "@media print{body>header,body>footer,.crumbs,.extras,.sources,.related,.faq,.ad-slot{display:none!important}form.calc .field{display:none!important}#out{display:block!important;box-shadow:none!important}}";
+    style.textContent = "@media print{body>header,body>footer,.crumbs,.extras,.sources,.related,.faq,.ad-slot{display:none!important}"
+      + "body.has-calc .prose,body.has-calc .page-head p,body.has-calc .note-inline,body.has-calc form.calc label,body.has-calc form.calc .grid2,body.has-calc form.calc .check,body.has-calc form.calc .btn{display:none!important}"
+      + "#out{display:block!important;box-shadow:none!important}table.cmp{font-size:11px}table.cmp th,table.cmp td{padding:4px}}";
     document.head.appendChild(style);
     Array.prototype.forEach.call(document.querySelectorAll("form[data-calc]"), function (form) {
       try { enhance(form); } catch (e) {}
