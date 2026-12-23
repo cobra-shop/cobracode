@@ -655,34 +655,51 @@
     var fResign = reasonFactor("resign", sv.years);
     var aResign = a.full * fResign;
     var aTerm = a.full * reasonFactor("terminate", sv.years);
-    var art77 = Math.max((w.wage / 30) * 15 * sv.years, w.wage * 2);
+    var contract = val("contract");
+    var isOpen = contract === "open";
+    var art77 = isOpen ? Math.max((w.wage / 30) * 15 * sv.years, w.wage * 2) : 0;
     var aUnlawful = aTerm + art77;
     var totResign = aResign + leavePay;
     var totTerm = aTerm + leavePay;
     var totUnlawful = aUnlawful + leavePay;
     var L1 = ' data-label="استقالة"', L2 = ' data-label="إنهاء من الشركة"', L3 = ' data-label="فصل غير مشروع"';
-    var table = '<table class="cmp"><thead><tr><th>البند</th><th>لو استقلت</th><th>لو أنهت الشركة العقد</th><th>لو فُصلت بدون سبب مشروع</th></tr></thead><tbody>'
-      + '<tr><td>مدة الخدمة</td><td colspan="3">' + serviceText(sv) + ' (' + fmt(sv.years, 2) + ' سنة)</td></tr>'
-      + '<tr><td>المكافأة كاملة (المادة 84)</td><td colspan="3">' + money(a.full) + '</td></tr>'
-      + '<tr><td>نسبة الاستحقاق (المادة 85)</td><td' + L1 + '>' + pct(fResign * 100, 0) + '</td><td' + L2 + '>100%</td><td' + L3 + '>100%</td></tr>'
-      + '<tr><td>مكافأة نهاية الخدمة</td><td' + L1 + '>' + money(aResign) + '</td><td' + L2 + '>' + money(aTerm) + '</td><td' + L3 + '>' + money(aTerm) + '</td></tr>'
-      + '<tr><td>تعويض المادة 77 (تقديري)</td><td' + L1 + '>—</td><td' + L2 + '>—</td><td' + L3 + '>' + money(art77) + '</td></tr>'
-      + '<tr><td>بدل الإجازات</td><td' + L1 + '>' + money(leavePay) + '</td><td' + L2 + '>' + money(leavePay) + '</td><td' + L3 + '>' + money(leavePay) + '</td></tr>'
-      + '<tr class="cmp-total"><td>الإجمالي</td><td' + L1 + '>' + money(totResign) + '</td><td' + L2 + '>' + money(totTerm) + '</td><td' + L3 + '>' + money(totUnlawful) + '</td></tr>'
-      + '</tbody></table>';
-    var rows = [
-      ["الفرق بين الاستقالة والإنهاء", money(totTerm - totResign), "total"],
-      ["الفرق بين الفصل غير المشروع والإنهاء", money(totUnlawful - totTerm), "sub"]
-    ];
-    var warn = null;
+    var table, rows, note, warn = null;
+    if (isOpen) {
+      table = '<table class="cmp"><thead><tr><th>البند</th><th>لو استقلت</th><th>لو أنهت الشركة العقد</th><th>لو فُصلت بدون سبب مشروع</th></tr></thead><tbody>'
+        + '<tr><td>مدة الخدمة</td><td colspan="3">' + serviceText(sv) + ' (' + fmt(sv.years, 2) + ' سنة)</td></tr>'
+        + '<tr><td>المكافأة كاملة (المادة 84)</td><td colspan="3">' + money(a.full) + '</td></tr>'
+        + '<tr><td>نسبة الاستحقاق (المادة 85)</td><td' + L1 + '>' + pct(fResign * 100, 0) + '</td><td' + L2 + '>100%</td><td' + L3 + '>100%</td></tr>'
+        + '<tr><td>مكافأة نهاية الخدمة</td><td' + L1 + '>' + money(aResign) + '</td><td' + L2 + '>' + money(aTerm) + '</td><td' + L3 + '>' + money(aTerm) + '</td></tr>'
+        + '<tr><td>تعويض المادة 77 (تقديري)</td><td' + L1 + '>—</td><td' + L2 + '>—</td><td' + L3 + '>' + money(art77) + '</td></tr>'
+        + '<tr><td>بدل الإجازات</td><td' + L1 + '>' + money(leavePay) + '</td><td' + L2 + '>' + money(leavePay) + '</td><td' + L3 + '>' + money(leavePay) + '</td></tr>'
+        + '<tr class="cmp-total"><td>الإجمالي</td><td' + L1 + '>' + money(totResign) + '</td><td' + L2 + '>' + money(totTerm) + '</td><td' + L3 + '>' + money(totUnlawful) + '</td></tr>'
+        + '</tbody></table>';
+      rows = [
+        ["الفرق بين الاستقالة والإنهاء", money(totTerm - totResign), "total"],
+        ["الفرق بين الفصل غير المشروع والإنهاء", money(totUnlawful - totTerm), "sub"]
+      ];
+      note = "تعويض المادة 77 تقديري للعقود غير محددة المدة (أجر 15 يومًا عن كل سنة، بحد أدنى أجر شهرين)، ويُضاف إلى المكافأة لا بدلًا منها. النتيجة تقديرية ولا تُعد قرارًا نظاميًا.";
+    } else {
+      table = '<table class="cmp"><thead><tr><th>البند</th><th>لو استقلت</th><th>لو أنهت الشركة العقد</th></tr></thead><tbody>'
+        + '<tr><td>مدة الخدمة</td><td colspan="2">' + serviceText(sv) + ' (' + fmt(sv.years, 2) + ' سنة)</td></tr>'
+        + '<tr><td>المكافأة كاملة (المادة 84)</td><td colspan="2">' + money(a.full) + '</td></tr>'
+        + '<tr><td>نسبة الاستحقاق (المادة 85)</td><td' + L1 + '>' + pct(fResign * 100, 0) + '</td><td' + L2 + '>100%</td></tr>'
+        + '<tr><td>مكافأة نهاية الخدمة</td><td' + L1 + '>' + money(aResign) + '</td><td' + L2 + '>' + money(aTerm) + '</td></tr>'
+        + '<tr><td>بدل الإجازات</td><td' + L1 + '>' + money(leavePay) + '</td><td' + L2 + '>' + money(leavePay) + '</td></tr>'
+        + '<tr class="cmp-total"><td>الإجمالي</td><td' + L1 + '>' + money(totResign) + '</td><td' + L2 + '>' + money(totTerm) + '</td></tr>'
+        + '</tbody></table>';
+      rows = [["الفرق بين الاستقالة والإنهاء", money(totTerm - totResign), "total"]];
+      note = contract === "fixed"
+        ? "تقدير تعويض المادة 77 غير معروض وغير مضاف إلى الإجمالي، لأن في العقود محددة المدة يُحسب على أجر المدة المتبقية من العقد ويحتاج إدخال المدة المتبقية. النتيجة تقديرية ولا تُعد قرارًا نظاميًا."
+        : "لم يتم اختيار نوع العقد، فلم يُعرض تقدير تعويض المادة 77 ولم يُضف إلى الإجمالي. اختر «غير محدد المدة» لعرض التقدير، واعلم أن العقد محدد المدة يُحسب تعويضه على أجر المدة المتبقية.";
+    }
     if (sv.years < 2 && fResign === 0) warn = "خدمتك أقل من سنتين: الاستقالة لا تستحق مكافأة وفق المادة 85، بينما الإنهاء من صاحب العمل يستحقها كاملة.";
-    if (a.full >= w.wage * 24) warn = (warn ? warn + " " : "") + "المكافأة بلغت سقف أجر 24 شهرًا؛ راجع حساب صاحب العمل لأن بعض الأنظمة تضع سقفًا.";
     show(form, {
       title: "مقارنة الحالات الثلاث",
       warn: warn,
       table: table,
       rows: rows,
-      note: "تعويض المادة 77 تقديري (أجر 15 يومًا عن كل سنة، أو أجر المدة الباقية في العقد محدد المدة، بحد أدنى أجر شهرين)، ويُضاف إلى المكافأة لا بدلًا منها. النتيجة تقديرية ولا تُعد قرارًا نظاميًا."
+      note: note
     });
   }
 
@@ -842,6 +859,7 @@
     });
     actions.appendChild(shareBtn);
     box.appendChild(actions);
+    box.appendChild(el("div", { "class": "extras-note" }, "تنبيه: لينك النتيجة بيحتوي على الأرقام اللي كتبتها (زي الراتب والتواريخ). متشاركوش مع حد مش عايزه يشوف راتبك."));
     var art = el("div", { "class": "extras-art77" });
     if (hasStart && form.querySelector("#reason")) {
       var cb = el("input", { type: "checkbox", id: "art77toggle" });
@@ -867,8 +885,12 @@
     }
   }
   function boot() {
+    var hasCalc = !!document.querySelector("form[data-calc]");
+    if (hasCalc) document.body.classList.add("has-calc");
     var style = el("style");
-    style.textContent = "@media print{body>header,body>footer,.crumbs,.extras,.sources,.related,.faq,.ad-slot{display:none!important}form.calc .field{display:none!important}#out{display:block!important;box-shadow:none!important}}";
+    style.textContent = "@media print{body>header,body>footer,.crumbs,.extras,.sources,.related,.faq,.ad-slot{display:none!important}"
+      + "body.has-calc .prose,body.has-calc .page-head p,body.has-calc .note-inline,body.has-calc form.calc label,body.has-calc form.calc .grid2,body.has-calc form.calc .check,body.has-calc form.calc .btn{display:none!important}"
+      + "#out{display:block!important;box-shadow:none!important}table.cmp{font-size:11px}table.cmp th,table.cmp td{padding:4px}}";
     document.head.appendChild(style);
     Array.prototype.forEach.call(document.querySelectorAll("form[data-calc]"), function (form) {
       try { enhance(form); } catch (e) {}
