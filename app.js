@@ -664,3 +664,169 @@
     });
   });
 })();
+
+/* ===== طبقة إضافات واجهة (هجري/ميلادي، طباعة ومشاركة، الشريحة الجاية، تعويض 77) ===== */
+(function () {
+  function el(tag, attrs, txt) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (txt) e.textContent = txt;
+    return e;
+  }
+  function hijriToGregorian(hy, hm, hd) {
+    var jd = Math.floor((11 * hy + 3) / 30) + 354 * hy + 30 * hm - Math.floor((hm - 1) / 2) + hd + 1948440 - 385;
+    var l = jd + 68569;
+    var n = Math.floor(4 * l / 146097); l = l - Math.floor((146097 * n + 3) / 4);
+    var i = Math.floor(4000 * (l + 1) / 1461001); l = l - Math.floor(1461 * i / 4) + 31;
+    var j = Math.floor(80 * l / 2447); var day = l - Math.floor(2447 * j / 80);
+    l = Math.floor(j / 11); var month = j + 2 - 12 * l; var year = 100 * (n - 49) + i + l;
+    return { y: year, m: month, d: day };
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function setDateField(form, id, hy, hm, hd) {
+    var target = form.querySelector("#" + id);
+    if (!target) return;
+    if (!hy || !hm || !hd) return;
+    var g = hijriToGregorian(hy, hm, hd);
+    target.value = g.y + "-" + pad(g.m) + "-" + pad(g.d);
+    target.dispatchEvent(new Event("input", { bubbles: true }));
+    target.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  function hijriRow(form, id, label) {
+    var wrap = el("div", { "class": "extras-row" });
+    wrap.appendChild(el("span", { "class": "extras-label" }, label + " (هجري):"));
+    var vals = {};
+    ["سنة", "شهر", "يوم"].forEach(function (ph, idx) {
+      var inp = el("input", { type: "number", min: "1300", max: "1500", inputmode: "numeric", "class": "extras-inp", placeholder: ph });
+      if (idx > 0) { inp.min = "1"; inp.max = "12"; }
+      if (idx === 2) { inp.max = "30"; }
+      inp.addEventListener("change", function () {
+        setDateField(form, id, +vals.y.value, +vals.m.value, +vals.d.value);
+      });
+      vals[["y", "m", "d"][idx]] = inp;
+      wrap.appendChild(inp);
+    });
+    wrap.appendChild(el("span", { "class": "extras-note" }, "يُحوَّل تلقائيًا؛ قد يختلف يومًا واحدًا"));
+    return wrap;
+  }
+  function shareEncode(form) {
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (f) {
+      if (!f.id && !f.name) return;
+      if (f.type === "checkbox") data[f.id || f.name] = f.checked ? 1 : 0;
+      else if (f.type !== "button" && f.type !== "submit") data[f.id || f.name] = f.value;
+    });
+    try { return btoa(unescape(encodeURIComponent(JSON.stringify(data)))); } catch (e) { return ""; }
+  }
+  function shareApply(form) {
+    var m = /(?:^|[#&])s=([^&]+)/.exec(location.hash || "");
+    if (!m) return false;
+    var data;
+    try { data = JSON.parse(decodeURIComponent(escape(atob(m[1])))); } catch (e) { return false; }
+    Object.keys(data).forEach(function (k) {
+      var f = form.querySelector("#" + k);
+      if (!f) return;
+      if (f.type === "checkbox") f.checked = !!data[k]; else f.value = data[k];
+    });
+    return true;
+  }
+  function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+  function tierInfo(form) {
+    var s = form.querySelector("#start");
+    if (!s || !s.value) return null;
+    var start = new Date(s.value + "T00:00:00");
+    if (isNaN(start)) return null;
+    var e = form.querySelector("#end");
+    var ref = (e && e.value) ? new Date(e.value + "T00:00:00") : new Date();
+    if (isNaN(ref) || ref <= start) return null;
+    var years = daysBetween(start, ref) / 365;
+    var marks = [[2, "الثلث (سنتان)"], [5, "الثلثان (خمس سنوات)"], [10, "المكافأة كاملة (عشر سنوات)"]];
+    for (var i = 0; i < marks.length; i++) {
+      if (years < marks[i][0]) {
+        var target = new Date(start.getTime());
+        target.setFullYear(target.getFullYear() + marks[i][0]);
+        var d = daysBetween(ref, target);
+        return "شريحتك الجاية: " + marks[i][1] + " — باقي " + d + " يومًا (بتاريخ " + target.toLocaleDateString("ar-EG") + ")";
+      }
+    }
+    return "أنت في الشريحة الأعلى: المكافأة كاملة عند الاستقالة.";
+  }
+  function art77Estimate(form) {
+    var w = 0;
+    ["basic", "housing", "inc-allow", "other"].forEach(function (id) {
+      var f = form.querySelector("#" + id);
+      if (f && f.value) w += parseFloat(String(f.value).replace(/[^\d.]/g, "")) || 0;
+    });
+    var s = form.querySelector("#start"), e = form.querySelector("#end");
+    if (!w || !s || !s.value) return "";
+    var start = new Date(s.value + "T00:00:00");
+    var ref = (e && e.value) ? new Date(e.value + "T00:00:00") : new Date();
+    if (isNaN(start) || isNaN(ref) || ref <= start) return "";
+    var years = daysBetween(start, ref) / 365;
+    var comp = (w / 30) * 15 * years;
+    var min = w * 2;
+    var val = Math.max(comp, min);
+    return "تعويض المادة 77 (تقديري، غير مضاف إلى النتيجة): " + Math.round(val).toLocaleString("en-US") + " — 15 يومًا عن كل سنة، بحد أدنى أجر شهرين";
+  }
+  function enhance(form) {
+    if (form.dataset.extrasDone) return;
+    form.dataset.extrasDone = "1";
+    var box = el("div", { "class": "extras" });
+    var hasStart = !!form.querySelector("#start");
+    if (hasStart) {
+      box.appendChild(hijriRow(form, "start", "تاريخ البداية"));
+      if (form.querySelector("#end")) box.appendChild(hijriRow(form, "end", "تاريخ النهاية"));
+    }
+    var info = el("div", { "class": "extras-info" });
+    box.appendChild(info);
+    var actions = el("div", { "class": "extras-actions" });
+    var printBtn = el("button", { type: "button", "class": "extras-btn" }, "طباعة / حفظ PDF");
+    printBtn.addEventListener("click", function () { window.print(); });
+    actions.appendChild(printBtn);
+    var shareBtn = el("button", { type: "button", "class": "extras-btn" }, "نسخ لينك النتيجة");
+    shareBtn.addEventListener("click", function () {
+      var code = shareEncode(form);
+      if (!code) return;
+      var url = location.origin + location.pathname + "#s=" + code;
+      try { history.replaceState(null, "", "#s=" + code); } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { shareBtn.textContent = "تم نسخ اللينك"; setTimeout(function () { shareBtn.textContent = "نسخ لينك النتيجة"; }, 2000); });
+      } else { shareBtn.textContent = "اللينك في شريط العنوان"; }
+    });
+    actions.appendChild(shareBtn);
+    box.appendChild(actions);
+    var art = el("div", { "class": "extras-art77" });
+    if (hasStart && form.querySelector("#reason")) {
+      var cb = el("input", { type: "checkbox", id: "art77toggle" });
+      var lbl = el("label", { "for": "art77toggle", "class": "extras-label" }, " الإنهاء غير مشروع (تقدير تعويض المادة 77)");
+      art.appendChild(cb); art.appendChild(lbl);
+      var line = el("div", { "class": "extras-note" });
+      art.appendChild(line);
+      var upd = function () { line.textContent = cb.checked ? art77Estimate(form) : ""; };
+      cb.addEventListener("change", upd);
+      form.addEventListener("input", upd);
+    }
+    box.appendChild(art);
+    form.appendChild(box);
+    var out = form.querySelector("#out");
+    var refresh = function () { var t = tierInfo(form); info.textContent = t || ""; };
+    form.addEventListener("input", refresh);
+    form.addEventListener("change", refresh);
+    form.addEventListener("submit", refresh);
+    refresh();
+    if (shareApply(form)) {
+      var btn = form.querySelector("[data-run]");
+      if (btn) btn.click(); else form.dispatchEvent(new Event("submit", { bubbles: true }));
+    }
+  }
+  function boot() {
+    var style = el("style");
+    style.textContent = "@media print{body>header,body>footer,.crumbs,.extras,.sources,.related,.faq,.ad-slot{display:none!important}form.calc .field{display:none!important}#out{display:block!important;box-shadow:none!important}}";
+    document.head.appendChild(style);
+    Array.prototype.forEach.call(document.querySelectorAll("form[data-calc]"), function (form) {
+      try { enhance(form); } catch (e) {}
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
