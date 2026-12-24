@@ -148,14 +148,14 @@ td.num{direction:ltr;unicode-bidi:plaintext;text-align:left}
 .extras{margin-top:14px;padding-top:12px;border-top:1px dashed #d8d8d8;display:flex;flex-direction:column;gap:8px}
 .extras-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
 .extras-label{color:#444;font-weight:600}
-.extras-inp{width:72px;padding:6px 8px;border:1px solid #cfcfcf;border-radius:8px;font:inherit;font-size:13px;text-align:center}
+.calc .extras-inp{width:72px;padding:6px 8px;border:1px solid #cfcfcf;border-radius:8px;font:inherit;font-size:13px;text-align:center}
 .extras-note{color:#6b6b6b;font-size:12px;line-height:1.7}
 .extras-info{font-size:13px;color:#0b5c3f;font-weight:600}
 .extras-actions{display:flex;flex-wrap:wrap;gap:8px}
 .extras-btn{padding:8px 12px;border:1px solid #cfcfcf;border-radius:10px;background:#fafafa;font:inherit;font-size:13px;cursor:pointer}
 .extras-btn:hover{background:#f0f0f0}
 .extras-art77{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
-@media (max-width:480px){.extras-inp{width:60px}}
+@media (max-width:480px){.calc .extras-inp{width:60px}.extras-label{flex-basis:100%}}
 
 /* comparison calculator */
 table.cmp{width:100%;border-collapse:collapse;font-size:13px}
