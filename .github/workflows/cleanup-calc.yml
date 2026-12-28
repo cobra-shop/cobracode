@@ -1,0 +1,25 @@
+name: cleanup-calc
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-calc.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove calculator files
+        run: |
+          git config user.name "cobra-shop"
+          git config user.email "tiktookmohamed123456@gmail.com"
+          git rm -q .github/workflows/.github/workflows/cleanup-calc.yml || true
+          keep="404.html BingSiteAuth.xml CNAME README.md about.html adawat-termux.html ads.txt articles.html b5dd01f763dd164d317cfad25c7f4242.txt best-certifications.html contact.html favicon.svg free.html index.html jobs-salaries.html join.html kali-termux.html lab.html linux-commands.html main.js my-account-hacked.html pay-egypt.html pay-intl.html privacy.html robots.txt sheet-nmap.html sheet-python.html sheet-termux.html sitemap.xml specializations-universities.html start-without-cert.html style.css terms.html termux-20-commands.html termux-setup.html tools-to-know.html what-is-cybersecurity.html wifi-protection.html"
+          git ls-files | while read -r f; do
+            case "$f" in .github/*) continue;; esac
+            case " $keep " in *" $f "*) ;; *) git rm -q -- "$f";; esac
+          done
+          git rm -q .github/workflows/cleanup-calc.yml
+          git commit -m "مسح صفحات الحاسبات من ريبو cobracode (انتقلت على hasibat.cobracode.dev)"
+          git push
