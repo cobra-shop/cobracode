@@ -34,6 +34,8 @@
   .primary { background: var(--neon); color: #04120a; }
   .primary:active { transform: scale(.99); }
   .secondary { border: 1px solid #1f4a2a; color: var(--neon); }
+  .alt { border: 1px dashed #2a5a3a; color: #9fe0b6; font-weight: 600; font-size: 14px; padding: 13px 16px; }
+  .alt-note { font-size: 12.5px; color: #7f94a2; line-height: 1.8; margin: 4px 0 10px; }
   .meta { font-size: 13px; color: #5f7280; margin-top: 14px; line-height: 1.9; }
   .meta b { color: #b9d8c4; font-weight: 600; }
   .sha { font-family: ui-monospace, monospace; font-size: 11px; direction: ltr; word-break: break-all; color: #4f7a60; }
@@ -48,6 +50,12 @@
     <p>تيرمكس معدّل بالعربي: أدوات أمن سيبراني، كورسات، وساحة للمبرمجين.</p>
 
     <a class="btn primary" id="dl" href="https://github.com/cobra-shop/cobracode/releases/download/v3.7.7/CobraTermux-3.7.7-arm64-v8a-release.apk">تحميل النسخة 3.7.7 (39.5 ميجا)</a>
+
+    <p class="alt-note">
+      لو التطبيق مش بيركب عندك وظهرت رسالة «الحزمة غير صالحة»، نزّل نسخة 32-بت للموبايلات القديمة:<br>
+      <span dir="ltr">If the app won't install (&ldquo;invalid package&rdquo;), download the 32-bit build for older phones.</span>
+    </p>
+    <a class="btn alt" id="dl32" href="https://github.com/cobra-shop/cobracode/releases/download/v3.7.7/CobraTermux-3.7.7-armeabi-v7a-release.apk">نسخة 32-بت · 32-bit (36.5 ميجا)</a>
     <a class="btn secondary" href="https://t.me/cobra54">محتاج مساعدة؟ كلّمني على تيليجرام</a>
 
     <ol class="steps">
