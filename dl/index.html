@@ -33,6 +33,7 @@
   }
   .primary { background: var(--neon); color: #04120a; }
   .primary:active { transform: scale(.99); }
+  .primary + .primary { margin-top: 12px; }
   .secondary { border: 1px solid #1f4a2a; color: var(--neon); }
   .alt { border: 1px dashed #2a5a3a; color: #9fe0b6; font-weight: 600; font-size: 14px; padding: 13px 16px; }
   .warn { background: #2A0A0A; border: 2px solid #FF3B3B; border-radius: 14px;
@@ -69,7 +70,7 @@
       <b style="color:#cfe3d6">موبايل قديم وظهرت رسالة «الحزمة غير صالحة»؟</b> نزّل نسخة 32 بت:
       <span dir="ltr" style="display:block;margin-top:2px">Older phone with an &ldquo;invalid package&rdquo; error? Use the 32-bit build below.</span>
     </p>
-    <a class="btn alt" id="dl32" href="https://github.com/cobra-shop/cobracode/releases/download/v3.7.7/CobraTermux-3.7.7-armeabi-v7a-release.apk"><span>نسخة 32 بت</span><span class="sub">الحجم 36.5 ميجا</span><span class="en">32-bit build · 36.5 MB</span></a>
+    <a class="btn primary" id="dl32" href="https://github.com/cobra-shop/cobracode/releases/download/v3.7.7/CobraTermux-3.7.7-armeabi-v7a-release.apk"><span>نسخة 32 بت — للأجهزة الضعيفة</span><span class="sub">الحجم 36.5 ميجا</span><span class="en">32-bit build for older phones · 36.5 MB</span></a>
     <a class="btn secondary" href="https://t.me/cobra54">محتاج مساعدة؟ كلّمني على تيليجرام</a>
 
     <ol class="steps">
